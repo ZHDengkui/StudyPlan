@@ -74,6 +74,7 @@ function taskList(){
         <button class="taskmain" ${act('task',k)}>${art(i)}
           <span class="tasktext"><span class="row">${chip(i)}<span class="time">${icon('Clock3',14)}${duration(minutes(week)[i])}</span>${state.notes[k]?icon('NotebookPen',16):''}</span>
           <b>${taskTitle(week,i)}</b></span></button>
+        ${lessonButton(week,i)}
         <button class="check" ${act('check',k)} aria-label="${subjects[i]}${done?'取消完成':'标记完成'}" aria-pressed="${done}" title="${done?'取消完成':'标记完成'}"><span>${icon('Check',17)}</span></button>
       </div>`;
     }).join('')}
@@ -104,15 +105,16 @@ function home(){
   const i = weeks[week].tasks.findIndex((_,j)=>!state.done[`${week}-${j}`]);
   const daily = state.history.find(h=>h.type==='daily'&&h.date===today());
   const hasActive = state.active;
+  const due=dueIds().length;
   app.innerHTML = `<section class="hero">
     <div class="row date">${icon('CalendarDays',17)}${dateCN(today())}</div>
     <div class="row greeting"><h1 lang="ja">今日も、一歩ずつ。</h1>${tool('read','hello','听日语朗读','Volume2',20)}</div>
     <p>今天也一步一步来。</p>
-    <button class="primary" ${i<0?act('profile'):act('task',week+'-'+i)}>${i<0?'查看学习记录':nDone(week)?'继续学习':'开始学习'}${icon('ArrowRight',18)}</button>
+    <div class="row start-row"><button class="primary" ${i<0?act('profile'):act('task',week+'-'+i)}>${i<0?'查看学习记录':nDone(week)?'继续学习':'开始学习'}${icon('ArrowRight',18)}</button><a href="#quiz">${icon('Layers',17)}分级训练</a></div>
   </section>
   <div class="dashboard">${taskList()}<div class="side">${progress()}
-    <section class="quick"><h2>${hasActive?'继续答题':'每日小测'}</h2><p>${hasActive?esc(hasActive.title):daily?`今日已完成 · ${score(daily)}/5 题正确`:'5 道题 · 约 5 分钟'}</p>
-      <button class="primary" ${hasActive?act('resume'):daily?act('review',state.history.indexOf(daily)):act('begin','daily')}>${hasActive?'回到试卷':daily?'查看解析':'开始小测'}${icon('ArrowRight',17)}</button></section>
+    <section class="quick"><h2>${hasActive?'继续答题':due?'今日复习':'每日小测'}</h2><p>${hasActive?esc(hasActive.title):due?`${due} 题待复习`:daily?`今日已完成 · ${score(daily)}/5 题正确`:'5 道题 · 约 5 分钟'}</p>
+      <button class="primary" ${hasActive?act('resume'):due?act('dueAll'):daily?act('review',state.history.indexOf(daily)):act('begin','daily')}>${hasActive?'回到试卷':due?'开始复习':daily?'查看解析':'开始小测'}${icon('ArrowRight',17)}</button></section>
   </div></div>
   <div class="between below"><h2>${week===weekNow()?'本周资料':'配套资料'}</h2>${jumper('library','全部资料')}</div>
   <div class="grid">${guideCard(week===0?0:1)}${getMaterials(week).map(resCard).join('')}</div>`;
@@ -142,7 +144,7 @@ function resCard(id){
   const [name,genre,info] = resources[id];
   const cat = category(id);
   return `<article class="panel resource">${star(id)}<button ${act('res',id)}>
-    <span class="row eyebrow">${icon(({s:'Music2',j:'Languages',c:'MessageSquare',e:'GraduationCap',work:'Compass'})[cat],18)}${genre}</span>
+    <span class="row eyebrow">${icon(({s:'Music2',j:'Languages',c:'MessageSquare',e:'GraduationCap',work:'Compass'})[cat],18)}${genre}<small class="read-level">${levels[bookLevel(id)]}</small></span>
     <b>${name}</b><span class="descr">${info}</span></button></article>`;
 }
 function guideCard(i){
@@ -151,13 +153,14 @@ function guideCard(i){
 function library(search=false){
   app.innerHTML = pageTitle('资料库',`${handbook.length} 篇学习指南 · ${Object.keys(reading).length} 份资料导读 · ${songs.length} 首日语歌`)+
     `<label class="searchbox">${icon('Search')}<input id="find" type="search" placeholder="搜索教材、歌手、学习方法或行业" value="${esc(query)}" aria-label="搜索资料"></label>
-    <div class="filters">${Object.keys(cats).map(k=>`<button ${act('filter',k)} aria-pressed="${kind===k}">${cats[k]}</button>`).join('')}</div><div id="results"></div>`;
+    <div class="filters">${Object.keys(cats).map(k=>`<button ${act('filter',k)} aria-pressed="${kind===k}">${cats[k]}</button>`).join('')}<select id="reading-level" aria-label="资料难度"><option value="-1">全部难度</option>${levels.map((t,i)=>`<option value="${i}" ${libraryLevel===i?'selected':''}>${t}</option>`).join('')}</select></div><div id="results"></div>`;
+  $('#reading-level').onchange=e=>{libraryLevel=Number(e.target.value);listResults();};
   $('#find').oninput = e => {query=e.target.value;listResults();};
   listResults();
   if(search) $('#find').focus();
 }
 function listResults(){
-  const matches = (id,category,text) => (kind==='all'||kind===category||kind==='saved'&&saved(id)) && text.toLowerCase().includes(query.trim().toLowerCase());
+  const matches = (id,category,text) => (libraryLevel<0||category==='guide'||bookLevel(id)===libraryLevel) && (kind==='all'||kind===category||kind==='saved'&&saved(id)) && text.toLowerCase().includes(query.trim().toLowerCase());
   const guides = handbook.map(({name,html},i)=>matches('g'+i,'guide',name+html.replace(/<[^>]*>/g,''))?guideCard(i):'').join('');
   const items = Object.entries(resources).filter(([id,v])=>matches(id,category(id),v.join(' ')+cats[category(id)]+links[id][0])).map(([id])=>resCard(id)).join('');
   $('#results').innerHTML = !(guides+items)?blank(kind==='saved'?'还没有匹配的收藏':'没找到匹配的资料'):`${guides?`<div class="grid">${guides}</div>`:''}${guides&&items?'<h2 class="below">教材与拓展</h2>':''}<div class="grid">${items}</div>`;
@@ -187,6 +190,7 @@ function openTask(k){
   show(subjects[i]+' · '+label(w),`
     <div class="row focus">${art(i)}<div><h3>${title}</h3><span class="time">${icon('Clock3',15)}${duration(minutes(w)[i])}　${period(w)}</span></div></div>
     <p class="lead">${weeks[w].tasks[i]}</p>
+    ${taskPractice(k)}
     <h4>配套资料</h4>
     <div class="links">${items.map(id=>`<button ${act('res',id)}>${icon(id[0]==='s'?'Music2':'BookText',18)}<span>${resources[id][0]}</span>${icon('ChevronRight',17)}</button>`).join('')}
     <button ${act('guide',guide)}>${icon('BookOpenText',18)}<span>${handbook[guide].name}</span>${icon('ChevronRight',17)}</button></div>
@@ -215,7 +219,7 @@ function openResource(id){
 function speak(id){
   if(!window.speechSynthesis || !window.SpeechSynthesisUtterance) return toast('当前设备不支持语音朗读');
   speechSynthesis.cancel();
-  const line=new SpeechSynthesisUtterance(id==='hello'?'今日も、一歩ずつ。':resources[id][4]);
+  const line=new SpeechSynthesisUtterance(id==='hello'?'今日も、一歩ずつ。':id.startsWith('example')?lessons[Number(id.slice(7))].example:resources[id][4]);
   line.lang='ja-JP';line.rate=0.85;
   const voice=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ja'));
   if(voice)line.voice=voice;
@@ -224,13 +228,14 @@ function speak(id){
 }
 function profile(){
   const notes=Object.keys(state.notes).filter(k=>state.notes[k].trim()).reverse();
+  const drafts=Object.keys(state.drafts||{}).filter(k=>state.drafts[k].trim());
   show('学习档案',`<div class="callout">学习 ${new Set(Object.values(state.done)).size} 天 · 已完成 ${Object.keys(state.done).length} 项任务 · 交卷 ${state.history.length} 次</div>
+    ${drafts.length?`<h4>专题草稿 · ${drafts.length}</h4><div class="links">${drafts.map(k=>`<button ${act('lesson',k)}><span>${lessons[k].title}<small>${esc(state.drafts[k].slice(0,65))}</small></span>${icon('ChevronRight')}</button>`).join('')}</div>`:''}
     <h4>我的笔记 · ${notes.length}</h4><div class="links">${notes.map(k=>{
       const [w,i]=k.split('-').map(Number);
       return `<button ${act('task',k)}><span>${label(w)}　${subjects[i]}<small>${esc(state.notes[k].slice(0,65))}</small></span>${icon('ChevronRight')}</button>`;
     }).join('')||'暂无笔记'}</div><div class="actions"><button class="outline" ${act('data')}>${icon('Settings2',17)}学习数据与备份</button></div>`);
 }
-const bank=questions.flat();
 const score=h=>h.ids.filter((id,i)=>h.answers[i]===0).length;
 const shuffle=values=>{
   const arr=[...values];
@@ -242,19 +247,23 @@ const shuffle=values=>{
 };
 let reviewIndex=null, wrongSubject=-1;
 const formats=['基础测验','应用测验','综合测验'];
-const qsubject=id=>Math.floor(id/30);
 function quizMenu(){
-  const active=state.active;
-  app.innerHTML=pageTitle('测验与考试','90 道原创题 · 小测逐题讲解，考试交卷后统一看解析。')+
-    (active?`<div class="panel between block resume"><b>${esc(active.title)} · 已答 ${active.answers.filter(a=>a!==null).length}/${active.ids.length}</b><button class="primary" ${act('resume')}>继续答题 ${icon('ArrowRight')}</button></div>`:
-      `<div class="panel between block resume"><div><h2>每日小测</h2><p>三科混合 · 5 题 · 不限时</p></div><button class="primary" ${act('begin','daily')}>开始小测${icon('ArrowRight')}</button></div>`)+
-    `<div class="grid tests">${subjects.slice(0,3).map((s,i)=>`<section class="panel testcard">${art(i)}<h2>${s}</h2><p>${['语法、阅读与日常表达','传播理论、行业与广告策略','学习科学与教学设计'][i]}</p>
-      <button class="outline" ${act('begin','practice'+i)}>随机练习 · 5 题</button>
-      ${formats.map((t,j)=>`<button class="paper" ${act('begin','paper'+i+j)}>${t}<small>10 题 · 10 分钟</small>${icon('ChevronRight',16)}</button>`).join('')}
-      <button class="primary" ${act('begin','exam'+i)}>模拟考试 · 30 题 / 35 分钟</button></section>`).join('')}</div>
-      <p class="sub">日语自测不含听力，不换算 JLPT 分数。${`<button class="plain" ${act('res','jex')}>官方样题 ${icon('ArrowUpRight',15)}</button>`}</p>
+  const header=quizTop();
+  if(location.hash==='#quiz/history'){
+    app.innerHTML=header+`
       <div class="between below"><h2>答题记录</h2>${jumper('wrong',`错题本 · ${state.wrong.length}`)}</div>
       ${state.history.length?`<section class="panel history">${state.history.map((h,i)=>`<button class="weekrow" ${act('review',i)}><time>${h.date}</time><b>${esc(h.title)}</b><strong>${score(h)}/${h.ids.length}</strong>${icon('ChevronRight',17)}</button>`).join('')}</section>`:blank('交卷后可以在这里回看每一道题。')}`;
+    return;
+  }
+  if(location.hash!=='#quiz/exams'){
+    app.innerHTML=header+studyRoom();
+    return;
+  }
+  app.innerHTML=header+
+    `<div class="grid tests">${subjects.slice(0,3).map((s,i)=>`<section class="panel testcard">${art(i)}<h2>${s}</h2><p>${['语法、阅读与日常表达','传播理论、行业与广告策略','学习科学与教学设计'][i]}</p>
+      ${formats.map((t,j)=>`<button class="paper" ${act('begin','paper'+i+j)}>${t}<small>10 题 · 10 分钟</small>${icon('ChevronRight',16)}</button>`).join('')}
+      <button class="primary" ${act('begin','exam'+i)}>模拟考试 · 30 题 / 35 分钟</button></section>`).join('')}</div>
+      <p class="sub">每科三份分卷，合卷为同样的 30 道题。日语卷不含听力，不换算 JLPT 分数。<button class="plain" ${act('res','jex')}>官方样题 ${icon('ArrowUpRight',15)}</button></p>`;
 }
 function begin(type){
   if(state.active){
@@ -262,24 +271,17 @@ function begin(type){
     return;
   }
   let ids,title,mins=0;
-  const all=bank.map((_,i)=>i);
-  if(type==='daily'){
-    ids=shuffle([0,1,2].flatMap(i=>shuffle(all.filter(id=>qsubject(id)===i)).slice(0,1)));
-    ids=shuffle(ids.concat(shuffle(all.filter(id=>!ids.includes(id))).slice(0,2)));
-    title='每日小测';
-  }else if(type==='mistakes'){
-    ids=shuffle(wrongIds());
-    if(!ids.length) return;
-    title='错题重练';
-  }else{
-    const [,mode,s,p]=type.match(/^(exam|paper|practice)(\d)(\d)?$/);
-    ids=all.filter(id=>qsubject(id)===Number(s));
+  if(type.startsWith('exam')||type.startsWith('paper')){
+    const [,mode,s,p]=type.match(/^(exam|paper)(\d)(\d)?$/);
+    ids=examItems.map((_,i)=>i).filter(id=>qsubject(id)===Number(s));
     title=subjects[s]+' · ';
     if(mode==='paper'){
       ids=ids.slice(p*10,p*10+10); title+=formats[p];mins=10;
     }else if(mode==='exam'){ title+='模拟考试';mins=35; }
-    else{ids=shuffle(ids).slice(0,5); title+='随机练习';}
     ids=shuffle(ids);
+  }else{
+    [ids,title]=drillQuestions(type);
+    if(!ids.length)return;
   }
   const test={type,title,ids,answers:ids.map(()=>null),options:ids.map(()=>shuffle([0,1,2])),at:0,deadline:0};
   const start=()=>{
@@ -302,12 +304,15 @@ function question(){
   app.innerHTML=`<section class="paperwrap"><div class="between below"><a class="plain" href="#quiz">${icon('ArrowLeft',17)}测验与考试</a>${h.deadline?`<strong class="row">${icon('Timer')}<span id="timer"></span></strong>`:'<span>随答随存</span>'}</div>
     <div class="panel exam"><div class="between"><h2>${esc(h.title)}</h2><b>${i+1} / ${h.ids.length}</b></div>
       <div class="sheet">${h.ids.map((_,ix)=>`<button ${act('number',ix)} class="${h.answers[ix]!==null?'filled':''} ${ix===i?'here':''}" aria-label="第 ${ix+1} 题">${ix+1}</button>`).join('')}</div>
-      ${chip(qsubject(id))}<h3>${q[0]}</h3>
-      ${h.options[i].map((opt,n)=>`<button class="choice ${ans===opt?'picked':''} ${checked&&opt===0?'correct':checked&&ans===opt?'incorrect':''}" ${act('answer',opt)} ${checked?'disabled':''}><b>${'ABC'[n]}</b>${q[1+opt]}${checked&&opt===0?icon('Check'):''}</button>`).join('')}
-      ${checked?`<div class="callout"><b>${ans===0?'回答正确':'再想一想'}</b>　${q[4]}</div>`:''}
+      <div class="row">${chip(qsubject(id))}${id>=examItems.length?`<span class="time">${lessons[skillOf(id)].title} · ${levels[levelOf(id)]}</span>`:''}</div>
+      <h3>${q[0]}</h3>
+      ${practiceHint(h,i)}
+      ${isFill(id)?recall(h,i):h.options[i].map((opt,n)=>`<button class="choice ${ans===opt?'picked':''} ${checked&&opt===0?'correct':checked&&ans===opt?'incorrect':''}" ${act('answer',opt)} ${checked?'disabled':''}><b>${'ABC'[n]}</b>${q[1+opt]}${checked&&opt===0?icon('Check'):''}</button>`).join('')}
+      ${checked?`<div class="callout"><b>${ans===0?h.hints?.[i]?'提示后答对':'回答正确':'再想一想'}</b>　${q[4]}</div>`:''}
       <div class="between examnav"><button class="outline" ${act('number',i-1)} ${!i?'disabled':''}>上一题</button><div class="row">
        <button class="${i===h.ids.length-1?'primary':'plain'}" ${act('submit')}>交卷</button>
        ${i<h.ids.length-1?`<button class="primary" ${act('number',i+1)}>下一题 ${icon('ArrowRight',16)}</button>`:''}</div></div></div></section>`;
+  bindRecall(h,i);
   tick();
 }
 function tick(){
@@ -317,7 +322,8 @@ function tick(){
   if($('#timer'))$('#timer').textContent=`${pad(Math.floor(secs/60))}:${pad(secs%60)}`;
 }
 function confirmSubmit(){
-  const pending=state.active.answers.filter(a=>a===null).length;
+  const h=state.active;
+  const pending=h.answers.filter((a,i)=>a===null && !h.entries?.[i].trim()).length;
   if(!pending&&!state.active.deadline)return submit();
   show('确认交卷？',`<p>${pending?`还有 ${pending} 题未答，将按错误计入错题本。`:'所有题目已作答，交卷后不能再修改。'}</p><div class="actions"><button class="outline" ${act('close')}>继续检查</button><button class="primary" ${act('confirm')}>确认交卷</button></div>`);
 }
@@ -326,8 +332,11 @@ function submit(timeout=false){
   if(!h)return;
   h.date=today();
   h.ids.forEach((id,i)=>{
+    if(isFill(id)&&h.answers[i]===null&&h.entries?.[i].trim()){
+      h.answers[i]=recallAnswer(id,h.entries[i]);
+    }
     state.wrong=state.wrong.filter(v=>v!==id);
-    if(h.answers[i]!==0)state.wrong.unshift(id);
+    if(h.answers[i]!==0||h.hints?.[i])state.wrong.unshift(id);
   });
   state.history.unshift(h);state.active=null;storeData();
   if(location.hash==='#quiz/run'){
@@ -338,10 +347,11 @@ function submit(timeout=false){
   }
   if(timeout)toast('考试时间到，已自动交卷');
 }
-function solution(id,ans){
-  const q=bank[id];
+function solution(h,i){
+  const id=h.ids[i], ans=h.answers[i],q=bank[id];
+  const given=isFill(id)?esc(h.entries?.[i]||'未作答'):q[ans+1];
   return `<article class="panel solution">${chip(qsubject(id))}<h3>${q[0]}</h3>
-    ${ans===0?`<b class="good">${icon('Check',17)} 回答正确</b>`:ans!==undefined?`<p class="bad">你的答案：${ans===null?'未作答':q[ans+1]}</p>`:''}
+    ${ans===0?`<b class="good">${icon('Check',17)} ${h.hints?.[i]?'提示后答对':'回答正确'}</b>`:`<p class="bad">你的答案：${ans===null?'未作答':given}</p>`}
     <p class="good">正确答案：${q[1]}</p><p>${q[4]}</p></article>`;
 }
 function review(index){
@@ -349,16 +359,11 @@ function review(index){
   if(!h)return quizMenu();
   const value=score(h);
   app.innerHTML=`<div class="paperwrap">${pageTitle(esc(h.title),`${h.date} · 答对 ${value} / ${h.ids.length} 题 · 正确率 ${Math.round(value*100/h.ids.length)}%`,`<button class="outline" ${act('exitReview')}>返回测验</button>`)}
+    ${feedbackNext(h)}
     <div class="between below"><h2>逐题解析</h2>${jumper('wrong','去错题本')}</div>
-    ${h.ids.map((id,i)=>solution(id,h.answers[i])).join('')}</div>`;
+    ${h.ids.map((_,i)=>solution(h,i)).join('')}</div>`;
 }
 const wrongIds=()=>state.wrong.filter(id=>wrongSubject<0||qsubject(id)===wrongSubject);
-function wrong(){
-  const ids=wrongIds();
-  app.innerHTML=pageTitle('错题本',`待复习 ${ids.length} 题 · 重新答对并交卷后自动移出。`,ids.length?`<button class="primary" ${act('begin','mistakes')}>${icon('RotateCcw',17)}错题重练</button>`:'')+
-    `<div class="filters">${['全部',...subjects.slice(0,3)].map((s,i)=>`<button ${act('subject',i-1)} aria-pressed="${wrongSubject===i-1}">${s}</button>`).join('')}</div>`+
-    (ids.length?ids.map(id=>solution(id)).join(''):`${blank('当前没有待复习的错题。')}<div class="actions">${jumper('quiz','去做一组题')}</div>`);
-}
 
 function dataDialog(){
   show('学习数据与备份',`<p class="lead">进度、收藏、笔记和答题记录保存在当前浏览器，不会上传到 GitHub。</p>
@@ -375,12 +380,12 @@ function validState(s){
   const key=k=>/^\d{1,2}-[0-3]$/.test(k)&&Number(k.split('-')[0])<weeks.length;
   const date=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d);
   const id=v=>Number.isInteger(v)&&!!bank[v];
-  const test=h=>record(h)&&typeof h.title==='string'&&h.title.length<=100&&typeof h.type==='string'&&
+  const test=h=>record(h)&&typeof h.title==='string'&&h.title.length<=100&&typeof h.type==='string'&&validPractice(h)&&
     Array.isArray(h.ids)&&h.ids.length>0&&h.ids.length<=bank.length&&h.ids.every(id)&&
     Number.isInteger(h.at)&&h.at>=0&&h.at<h.ids.length&&Number.isFinite(h.deadline)&&
     Array.isArray(h.answers)&&h.answers.length===h.ids.length&&h.answers.every(a=>[null,0,1,2].includes(a))&&
     Array.isArray(h.options)&&h.options.length===h.ids.length&&h.options.every(a=>Array.isArray(a)&&a.length===3&&[0,1,2].every(v=>a.includes(v)));
-  return record(s)&&record(s.notes)&&Object.entries(s.notes).every(([k,v])=>key(k)&&typeof v==='string')&&
+  return record(s)&&validateExtra(s)&&record(s.notes)&&Object.entries(s.notes).every(([k,v])=>key(k)&&typeof v==='string')&&
     record(s.done)&&Object.entries(s.done).every(([k,d])=>key(k)&&date(d))&&
     Array.isArray(s.stars)&&s.stars.every(k=>typeof k==='string'&&(/^[a-z][a-z0-9]*$/.test(k)&&Object.hasOwn(resources,k)||/^g[0-6]$/.test(k)))&&
     Array.isArray(s.wrong)&&s.wrong.every(id)&&Array.isArray(s.history)&&s.history.every(h=>test(h)&&date(h.date))&&(s.active===null||test(s.active));
@@ -403,7 +408,7 @@ function render(){
   if(view==='home')home();
   if(view==='plan')plan();
   if(view==='library'){library(searchOnOpen);searchOnOpen=false;}
-  if(view==='wrong')wrong();
+  if(view==='wrong')wrongPage();
   if(view==='quiz'){
     if(reviewIndex!==null)review(reviewIndex);
     else if(hash==='quiz/run'&&state.active)question();
@@ -411,9 +416,11 @@ function render(){
   }
 }
 const actions={
+  ...trainingActions,
+  dueAll:()=>{wrongSubject=-1;begin('due');},
   close:()=>modal.close(), profile, data:dataDialog, export:exportData, import:()=>$('#upload').click(),
   search:()=>{
-    query='';kind='all';modal.close();
+    query='';kind='all';libraryLevel=-1;modal.close();
     if(view==='library') library(true);
     else {searchOnOpen=true;location.hash='library';}
   },
@@ -431,13 +438,13 @@ const actions={
   select:i=>{week=Number(i);if(view==='home')home();else location.hash='home';},
   locate:()=>{part=-1;plan();$('#week'+weekNow()).scrollIntoView({block:'center'});},
   check:toggle,finish:k=>{modal.close();toggle(k);},
-  begin,resume,submit:confirmSubmit,confirm:()=>submit(),subject:id=>{wrongSubject=Number(id);wrong();},
+  begin,resume,submit:confirmSubmit,confirm:()=>submit(),subject:id=>{wrongSubject=Number(id);wrongPage();},
   review:id=>{
     reviewIndex=Number(id);
     if(view==='quiz'){review(reviewIndex);window.scrollTo(0,0);}
     else{location.hash='quiz';}
   },
-  exitReview:()=>{reviewIndex=null;location.hash='quiz';quizMenu();window.scrollTo(0,0);},
+  exitReview:()=>{reviewIndex=null;if(location.hash!=='#quiz/history')location.hash='quiz';quizMenu();window.scrollTo(0,0);},
   number:i=>{state.active.at=Number(i);storeData();question();},
   answer:v=>{
     const h=state.active;
