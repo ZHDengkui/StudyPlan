@@ -3,7 +3,7 @@ const $ = selector => document.querySelector(selector);
 const {weeks, tracks, songs, links} = syllabus;
 const subjects = ['日语 N3','传播学','教育学','综合实践'];
 const tabs = [
-  ['home','学习首页','House'],['plan','全年计划','CalendarDays'],
+  ['home','学习首页','House'],['study','日常练习','BookOpenText'],['plan','全年计划','CalendarDays'],
   ['library','资料库','LibraryBig'],['quiz','测验与考试','ClipboardCheck'],['wrong','错题本','BookMarked']
 ];
 const esc = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -47,7 +47,7 @@ function nav(){
   $('#top').innerHTML = `<div class="wrap bar">
     <a href="#home" class="brand"><img alt="" width="43" src="assets/mark.svg">青岚自习室</a>
     <nav>${tabs.map(([id,title,ic])=>`<a href="#${id}" ${id===view?'aria-current="page"':''}>${icon(ic)}${title}</a>`).join('')}</nav>
-    <div class="row utilities">${tool('search','','搜索学习资料','Search',21)}${tool('data','','学习数据与备份','Settings',21)}<span class="sep"></span><button class="avatar" ${act('profile')} aria-label="学习档案" title="学习档案"></button></div>
+    <div class="row utilities">${tool('voices','','日语语音设置','Volume2',20)}${tool('search','','搜索学习资料','Search',21)}${tool('data','','学习数据与备份','Settings',21)}<span class="sep"></span><button class="avatar" ${act('profile')} aria-label="学习档案" title="学习档案"></button></div>
   </div>`;
 }
 function getMaterials(w,i){
@@ -110,7 +110,7 @@ function home(){
     <div class="row date">${icon('CalendarDays',17)}${dateCN(today())}</div>
     <div class="row greeting"><h1 lang="ja">今日も、一歩ずつ。</h1>${tool('read','hello','听日语朗读','Volume2',20)}</div>
     <p>今天也一步一步来。</p>
-    <div class="row start-row"><button class="primary" ${i<0?act('profile'):act('task',week+'-'+i)}>${i<0?'查看学习记录':nDone(week)?'继续学习':'开始学习'}${icon('ArrowRight',18)}</button><a href="#quiz">${icon('Layers',17)}分级训练</a></div>
+    <div class="row start-row"><button class="primary" ${i<0?act('profile'):act('task',week+'-'+i)}>${i<0?'查看学习记录':nDone(week)?'继续学习':'开始学习'}${icon('ArrowRight',18)}</button><a href="#study">${icon('BookOpenText',17)}日常练习</a><a href="#quiz">${icon('Layers',17)}分级训练</a></div>
   </section>
   <div class="dashboard">${taskList()}<div class="side">${progress()}
     <section class="quick"><h2>${hasActive?'继续答题':due?'今日复习':'每日小测'}</h2><p>${hasActive?esc(hasActive.title):due?`${due} 题待复习`:daily?`今日已完成 · ${score(daily)}/5 题正确`:'5 道题 · 约 5 分钟'}</p>
@@ -151,7 +151,7 @@ function guideCard(i){
   return `<article class="panel resource">${star('g'+i)}<button ${act('guide',i)}><span class="row eyebrow">${icon('BookOpenText',18)}学习指南 ${pad(i+1)}</span><b>${handbook[i].name}</b><span class="descr">${['用一首歌、一条广告和一道编程题做起点测试。','每周日程、忙周安排与时间分配。','阶段目标、测验和复盘时间表。','歌单、教材、JLPT 分级与练习方法。','对照国内外大学课程，安排理论与研究方法。','汽车传播、机器人营销与教育项目。','根据实践和作品决定下阶段的重点。'][i]}</span></button></article>`;
 }
 function library(search=false){
-  app.innerHTML = pageTitle('资料库',`${handbook.length} 篇学习指南 · ${Object.keys(reading).length} 份资料导读 · ${songs.length} 首日语歌`)+
+  app.innerHTML = pageTitle('资料库',`${handbook.length} 篇学习指南 · ${Object.keys(reading).length} 份资料导读 · ${songs.length} 首日语歌`,jumper('study','日常练习与教材'))+
     `<label class="searchbox">${icon('Search')}<input id="find" type="search" placeholder="搜索教材、歌手、学习方法或行业" value="${esc(query)}" aria-label="搜索资料"></label>
     <div class="filters">${Object.keys(cats).map(k=>`<button ${act('filter',k)} aria-pressed="${kind===k}">${cats[k]}</button>`).join('')}<select id="reading-level" aria-label="资料难度"><option value="-1">全部难度</option>${levels.map((t,i)=>`<option value="${i}" ${libraryLevel===i?'selected':''}>${t}</option>`).join('')}</select></div><div id="results"></div>`;
   $('#reading-level').onchange=e=>{libraryLevel=Number(e.target.value);listResults();};
@@ -191,7 +191,7 @@ function openTask(k){
     <div class="row focus">${art(i)}<div><h3>${title}</h3><span class="time">${icon('Clock3',15)}${duration(minutes(w)[i])}　${period(w)}</span></div></div>
     <p class="lead">${weeks[w].tasks[i]}</p>
     ${taskPractice(k)}
-    <h4>配套资料</h4>
+    <h4>配套资料　${dailyTaskLink(w,i,items)}</h4>
     <div class="links">${items.map(id=>`<button ${act('res',id)}>${icon(id[0]==='s'?'Music2':'BookText',18)}<span>${resources[id][0]}</span>${icon('ChevronRight',17)}</button>`).join('')}
     <button ${act('guide',guide)}>${icon('BookOpenText',18)}<span>${handbook[guide].name}</span>${icon('ChevronRight',17)}</button></div>
     <h4><label for="memo">学习笔记</label><small>自动保存在本机</small></h4>
@@ -214,17 +214,10 @@ function openResource(id){
   show(title,`<div class="between"><span class="eyebrow">${genre}</span>${star(id)}</div>
     <p class="lead">${info}</p><div class="callout"><h3>${jp?'听辨练习':'读完试一试'}</h3>${activity}</div>
     ${jp?`<h4>日常例句</h4><div class="row sample"><b lang="ja">${jp}</b>${tool('read',id,'听日语朗读','Volume2')}</div><p>${zh}</p>`:''}
-    <div class="actions">${back}<a class="primary" href="${esc(links[id][1])}" target="_blank" rel="noopener noreferrer">${jp?'对照日文歌词':'打开原站'}${icon('ArrowUpRight',17)}</a></div>`);
+    <div class="actions">${back}${jp?`<button class="outline" ${act('goSong',id)}>歌词精读</button>`:''}<a class="primary" href="${esc(links[id][1])}" target="_blank" rel="noopener noreferrer">${jp?'对照日文歌词':'打开原站'}${icon('ArrowUpRight',17)}</a></div>`);
 }
 function speak(id){
-  if(!window.speechSynthesis || !window.SpeechSynthesisUtterance) return toast('当前设备不支持语音朗读');
-  speechSynthesis.cancel();
-  const line=new SpeechSynthesisUtterance(id==='hello'?'今日も、一歩ずつ。':id.startsWith('example')?lessons[Number(id.slice(7))].example:resources[id][4]);
-  line.lang='ja-JP';line.rate=0.85;
-  const voice=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ja'));
-  if(voice)line.voice=voice;
-  line.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))toast('朗读不可用，请检查设备的日语语音。');};
-  speechSynthesis.speak(line);
+  audioLab.read(id==='hello'?'今日も、一歩ずつ。':id.startsWith('example')?lessons[Number(id.slice(7))].example:resources[id][4]);
 }
 function profile(){
   const notes=Object.keys(state.notes).filter(k=>state.notes[k].trim()).reverse();
@@ -366,7 +359,7 @@ function review(index){
 const wrongIds=()=>state.wrong.filter(id=>wrongSubject<0||qsubject(id)===wrongSubject);
 
 function dataDialog(){
-  show('学习数据与备份',`<p class="lead">进度、收藏、笔记和答题记录保存在当前浏览器，不会上传到 GitHub。</p>
+  show('学习数据与备份',`<p class="lead">进度、收藏、答题记录和练习草稿（不含本地音频）保存在当前浏览器，不会上传到 GitHub。</p>
     <div class="callout">更换设备或从本地文件转到线上版时，先导出 JSON 备份，再到新页面导入。考试计时不会暂停。</div>
     <div class="actions"><button class="outline" ${act('import')}>${icon('Upload',17)}导入备份</button><button class="primary" ${act('export')}>${icon('Download',17)}导出备份</button></div>`);
 }
@@ -385,7 +378,7 @@ function validState(s){
     Number.isInteger(h.at)&&h.at>=0&&h.at<h.ids.length&&Number.isFinite(h.deadline)&&
     Array.isArray(h.answers)&&h.answers.length===h.ids.length&&h.answers.every(a=>[null,0,1,2].includes(a))&&
     Array.isArray(h.options)&&h.options.length===h.ids.length&&h.options.every(a=>Array.isArray(a)&&a.length===3&&[0,1,2].every(v=>a.includes(v)));
-  return record(s)&&validateExtra(s)&&record(s.notes)&&Object.entries(s.notes).every(([k,v])=>key(k)&&typeof v==='string')&&
+  return record(s)&&validStudio(s.studio)&&validateExtra(s)&&record(s.notes)&&Object.entries(s.notes).every(([k,v])=>key(k)&&typeof v==='string')&&
     record(s.done)&&Object.entries(s.done).every(([k,d])=>key(k)&&date(d))&&
     Array.isArray(s.stars)&&s.stars.every(k=>typeof k==='string'&&(/^[a-z][a-z0-9]*$/.test(k)&&Object.hasOwn(resources,k)||/^g[0-6]$/.test(k)))&&
     Array.isArray(s.wrong)&&s.wrong.every(id)&&Array.isArray(s.history)&&s.history.every(h=>test(h)&&date(h.date))&&(s.active===null||test(s.active));
@@ -402,10 +395,12 @@ $('#upload').onchange=async e=>{
 };
 let searchOnOpen=false;
 function render(){
+  leaveStudy();
   const hash=location.hash.slice(1);
   view=tabs.find(t=>t[0]===hash.split('/')[0])?.[0]||'home';
   nav();
   if(view==='home')home();
+  if(view==='study')studio(hash);
   if(view==='plan')plan();
   if(view==='library'){library(searchOnOpen);searchOnOpen=false;}
   if(view==='wrong')wrongPage();
@@ -416,7 +411,8 @@ function render(){
   }
 }
 const actions={
-  ...trainingActions,
+  ...trainingActions,...studyActions,
+  goSong:id=>{modal.close();location.hash='study/song/'+(Number(id.slice(1))-1);},
   dueAll:()=>{wrongSubject=-1;begin('due');},
   close:()=>modal.close(), profile, data:dataDialog, export:exportData, import:()=>$('#upload').click(),
   search:()=>{
@@ -465,7 +461,7 @@ modal.addEventListener('click',e=>{
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
   }
 });
-modal.addEventListener('close',()=>{if(view==='home')home();});
+modal.addEventListener('close',()=>{audioLab.stop();if(view==='home')home();});
 window.addEventListener('hashchange',e=>{
   modal.close();
   if(!(e.newURL.endsWith('#quiz') && !e.oldURL.includes('#quiz') && reviewIndex!==null))reviewIndex=null;

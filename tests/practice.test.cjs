@@ -9,14 +9,44 @@ function load(){
   const node = {addEventListener(){}};
   const scope = vm.createContext({
     document:{...node,querySelector:()=>node},window:node,location:{hash:''},
-    localStorage:{getItem(){return null;},setItem(){}},setInterval(){}
+    localStorage:{getItem(){return null;},setItem(){}},setInterval(){},clearInterval(){}
   });
-  for(const id of ['assets/icons','plan','guide','library','questions','lessons','practice','app']){
+  for(const id of ['assets/icons','plan','guide','library','questions','lessons','practice','study-content','speech','study','app']){
     const file=path.resolve(__dirname,'..',id+'.js');
     vm.runInContext(fs.readFileSync(file,'utf8'),scope,{filename:file});
   }
   return expr=>vm.runInContext(expr,scope);
 }
+
+test('71 kana have local PCM audio and non-ambiguous choices, including short rows',()=>{
+  const run=load();
+  const keys=run('kanaBank.map(c=>c.key)');
+  assert.equal(new Set(keys).size,71);
+  for(const k of keys){
+    const b=fs.readFileSync(path.resolve(__dirname,'../assets/kana',k+'.wav'));
+    assert.equal(b.toString('ascii',0,4),'RIFF');
+    assert.equal(b.readUInt32LE(24),24000);
+    assert.equal(b.readUInt32LE(40),b.length-44);
+    assert.ok(b.length>12000&&b.length<48044);
+  }
+  assert.ok(run(`kanaBank.every(k=>{
+    kanaPart=Number(k.r>=11);pickRow=k.r;
+    const choices=kanaChoices(k);
+    return choices.includes(k)&&choices.length===4&&new Set(choices.map(c=>c.roman)).size===4;
+  })`));
+});
+
+test('daily materials resolve to working internal topics and have complete checks',()=>{
+  const run=load();
+  assert.ok(run('songs.length===songStudy.length&&songs.every((s,i)=>s[4]&&links["s"+(i+1)]&&songStudy[i].length===4)'));
+  assert.ok(run('listening.length===10&&listening.every((v,i)=>v[2][v[3]]&&v[4]&&(i<4||v[5]))'));
+  assert.ok(run(`Object.values(primers).every(p=>resources[p.course]&&p.chapters.length===6&&p.chapters.every(c=>
+    lessons[c.topic]&&c.opts[c.ok]&&c.model&&c.why&&(links[c.ref]||c.ref.startsWith('https:'))))`));
+  assert.ok(run('cases.length===3&&cases.every(c=>resources[c.ref]&&c.stages.length===4&&c.stages.every(t=>t.length===6&&t[3].split("|").length===3))'));
+  assert.ok(run('weeks.every((w,i)=>w.tasks.every((_,j)=>dailyTaskLink(i,j,getMaterials(i,j)).includes("#study/")))'));
+  assert.ok(run("studioSet('draftjob1-2','<draft>');validState(JSON.parse(JSON.stringify(state)))"));
+  assert.ok(run("!validState({...state,studio:{speed:'fast'}})&&!validState({...state,studio:{bad:[]}})"));
+});
 
 test('stable exam IDs, 45 pairs, week links and reference materials',()=>{
   const run=load();
