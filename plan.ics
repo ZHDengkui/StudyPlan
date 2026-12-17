@@ -1,0 +1,988 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Study Atelier//JP Communication Education 2027//ZH
+CALSCALE:GREGORIAN
+X-WR-CALNAME:2027 自修周计划
+BEGIN:VEVENT
+UID:jp-ce-2026-12-17-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:起步 1 | 起点：先试，不买书
+DESCRIPTION:日语：盲听《ありがとう…》20 秒；再听《初级
+ 1》第7课的一段，听完写人物、情况、预计行动。\n传播
+ ：保存一条汽车广告，写明它想让谁做什么。\n教育：找
+ 一题自己做过的编程题，写出学生最可能蒙对的地方。\n
+ 本周留下：保存两段录音：一段跟唱，另一段不带旋律
+ 讲今天发生的事，哪怕只有两句。\nありがとう…：https:
+ //www.uta-net.com/song/42754/\n初级1：https://jpfbj.cn/irodori/elementa
+ ry01/pdf.php\nSienta 产品页：https://toyota.jp/sienta/usability/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2026-12-21-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:起步 2 | 确定起点和时间
+DESCRIPTION:日语：各试一组没做过的 N5、N4 样题；分语言知
+ 识、阅读、听力记正确数和总题数。听力先只放一遍。\n
+ 传播：各看一份汽车和机器人岗位说明，圈出共同动词
+ 和不同交付物。\n教育：读 CMU 的对齐表。把“理解循环
+ ”改成一个能当场判断的动作。\n本周留下：定下日语起
+ 点，写三列：已会、靠猜、完全不会。用同一方法整理
+ 岗位能力。\nJLPT 题型：https://www.jlpt.jp/samples/forlearners.htm
+ l\nJLPT 官方题册：https://www.jlpt.jp/samples/sampleindex.html\n博
+ 世技术传播：https://jobs.smartrecruiters.com/BoschGroup/744000126933
+ 609--xc\nSereact 产品营销：https://jobs.ashbyhq.com/sereact/d613fab7-
+ a23b-44da-872f-49aadc20ec53/\n目标与评价：https://www.cmu.edu/teachi
+ ng/assessment/basics/alignment.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2026-12-28-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:起步 3 | 试跑一周
+DESCRIPTION:日语：根据分档走《入门》复习或《初级1》试
+ 听。只做会卡住的题，复听上周错的一段。\n传播：拿“
+ 老师说他聪明，就是不用功”写两种开头：责备和求证
+ 。\n教育：设计一个不用原题数字的测试，写明什么表现
+ 才算会。\n本周留下：1 月 3 日前圈出下周固定时间。选
+ 一个目录存作品原稿和修改稿。\n入门：https://jpfbj.cn/irod
+ ori/starter/pdf.php\n初级1：https://jpfbj.cn/irodori/elementary01/pdf.p
+ hp\n传播学概论：https://www.icourse163.org/course/ECNU-1002840005\n
+ 目标与评价：https://www.cmu.edu/teaching/assessment/basics/alignment
+ .html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-01-04-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:W01 | 判断学会的标准
+DESCRIPTION:日语：初1 第1、2课：职业和兴趣。录四句自我
+ 介绍。\n歌曲：KOKIA《ありがとう…》：盲听并圈出一段\
+ n传播：《传播学教程》受众部分。区分孩子、家长各自
+ 关心的问题。\n教育：《当代教育心理学》先备知识。找
+ 出“按块编号算坐标”前必须会的两件事。\n本周留下：
+ 一页：孩子要学会什么、家长能看到什么、不能承诺什
+ 么。\n初级1：https://jpfbj.cn/irodori/elementary01/pdf.php\n传播学
+ 概论：https://www.icourse163.org/course/ECNU-1002840005\n教育心理
+ 学：https://www.icourse163.org/course/BNU-1470417183\nありがとう…
+ ：https://www.uta-net.com/song/42754/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-01-11-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:W02 | 同一道题为什么错
+DESCRIPTION:日语：初1 第3、4课：天气、过去式。把一句过
+ 去式换成否定。\n歌曲：KOKIA《ありがとう…》：核对词
+ 形、分句，去掉旋律读\n传播：用两种框架讲“孩子不举
+ 手”，给各自找一条反证。\n教育：拿编号 3 检查 i×4 的
+ 猜想。设计两条不同错误路径。\n本周留下：做一张错因
+ 卡：错误答案、可能原因、下一句追问。\n初级1：https://
+ jpfbj.cn/irodori/elementary01/pdf.php\n框架研究：https://academic.oup
+ .com/joc/article-abstract/43/4/51/4160153\n目标与评价：https://www.c
+ mu.edu/teaching/assessment/basics/alignment.html\nありがとう…：htt
+ ps://www.uta-net.com/song/42754/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-01-18-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:W03 | 少给一步提示
+DESCRIPTION:日语：初1 第5至7课：方向和迟到。听后画路线
+ ，复核时间。\n歌曲：KOKIA《ありがとう…》：换成工作
+ 里的两句话\n传播：把同一段课程介绍压成 60 秒和 15 秒
+ ，保留同一件事。\n教育：用 PRIMM 的预测和运行环节，
+ 决定什么时候给学生看答案。\n本周留下：录一段不超过
+  3 分钟的微课，先让观众猜，再揭示反例。\n初级1：https
+ ://jpfbj.cn/irodori/elementary01/pdf.php\n编程教学：https://www.raspb
+ errypi.org/teach/pedagogy\nありがとう…：https://www.uta-net.com/so
+ ng/42754/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-01-25-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:W04 | 第一次交付
+DESCRIPTION:日语：初1 第8、9课：经历与请求。裸听陌生对
+ 话，写下谁在请求谁。\n歌曲：KOKIA《ありがとう…》：
+ 隔天背出，另找一段日常对话检验\n传播：找一位没看过
+ 教案的成年人复述核心内容，记录误解。\n教育：换成 4 
+ 列、边长 3 的格子。看“公式记住”和“会迁移”如何
+ 区分。\n本周留下：作品 A 初版：一页教案、两题、评分
+ 条件、一次修改。没有试教数据就写待测试。\n初级1：ht
+ tps://jpfbj.cn/irodori/elementary01/pdf.php\n目标与评价：https://www
+ .cmu.edu/teaching/assessment/basics/alignment.html\n逆向设计：https:/
+ /ascd.org/books/understanding-by-design-expanded-2nd-edition\nありがと
+ う…：https://www.uta-net.com/song/42754/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-02-01-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:W05 | 弹性周：只做观察
+DESCRIPTION:日语：重听初1 前9课错题。听懂三条关键信息即
+ 可，不赶新课。\n歌曲：家入レオ《君がくれた夏》：盲
+ 听并圈出一段\n传播：写下最近一次全家上下车最麻烦的
+ 一个瞬间。\n教育：把“很费劲”改成两个可观察动作。
+ \n本周留下：留一张场景速记。可直接执行忙周表。\n初
+ 级1：https://jpfbj.cn/irodori/elementary01/pdf.php\nSienta 产品页：h
+ ttps://toyota.jp/sienta/usability/\n君がくれた夏：https://www.uta-n
+ et.com/song/189853/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-02-08-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+SUMMARY:W06 | 读懂一条产品参数
+DESCRIPTION:日语：初1 第10至12课：申请、准备、外观。认出
+ 车页里的高低和动作词。\n歌曲：家入レオ《君がくれた
+ 夏》：核对词形、分句，去掉旋律读\n传播：读 Sienta 的
+ 低地板小节。标明数据、配置适用范围和厂商判断。\n教
+ 育：把毫米换成成年人能演示的对照物，写出比喻的限
+ 度。\n本周留下：一页事实卡：原文链接、产品参数、用
+ 户任务、还缺的证据。\n初级1：https://jpfbj.cn/irodori/element
+ ary01/pdf.php\nSienta 产品页：https://toyota.jp/sienta/usability/\n新
+ 车发布稿：https://global.toyota/jp/newsroom/toyota/37542166.html\n君
+ がくれた夏：https://www.uta-net.com/song/189853/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-02-15-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:W07 | 分开用户原话与推断
+DESCRIPTION:日语：初1 第13至15课：时间、请假、身体状况。
+ 说一次推迟预约的理由。\n歌曲：家入レオ《君がくれた
+ 夏》：换成工作里的两句话\n传播：看车主页，写 3 个不
+ 暗示答案的“最近一次”追问。\n教育：区分感受和表现
+ 。怎样判断“容易上车”？\n本周留下：访谈一位自愿参
+ 与的成年人，或分析公开访谈。逐行标事实、推断、反
+ 例。\n初级1：https://jpfbj.cn/irodori/elementary01/pdf.php\n车主声
+ 音：https://toyota.jp/info/sientavoice/\n学习感受与效果：https:/
+ /pubmed.ncbi.nlm.nih.gov/31484770/\n君がくれた夏：https://www.uta-n
+ et.com/song/189853/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-02-22-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:W08 | 同一卖点换个拍法
+DESCRIPTION:日语：初1 第16至18课；另听一段没看过字幕的对
+ 话。\n歌曲：家入レオ《君がくれた夏》：隔天背出，另
+ 找一段日常对话检验\n传播：读 MIT 第1讲。为两个不同的
+ 用车家庭各写一句定位。\n教育：不先报参数，设计一个
+ 画面让人自己看懂上下车差别。\n本周留下：作品 B 初版
+ ：一页创意简报和一版 15 秒脚本，删掉三个空形容词。\
+ n初级1：https://jpfbj.cn/irodori/elementary01/pdf.php\nMIT 营销讲义
+ ：https://ocw.mit.edu/courses/15-810-marketing-management-analytics-frame
+ works-and-applications-fall-2015/pages/lecture-notes/\nSienta 产品页：
+ https://toyota.jp/sienta/usability/\n君がくれた夏：https://www.uta-
+ net.com/song/189853/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-03-01-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:W09 | 看懂机器人在做哪一步
+DESCRIPTION:日语：初2 第1、2课。用三个短句描述同事的工
+ 作。\n歌曲：長渕剛《乾杯》：盲听并圈出一段\n传播：
+ 读日产案例英文版，核对日文小标题，列出能证明和不
+ 能证明的事。\n教育：画工序前、工序中、工序后三格图
+ 。让不了解制造的人指出机器做哪一步。\n本周留下：一
+ 页工序图。写清自动化了什么、还有什么由人完成。\n初
+ 级2：https://jpfbj.cn/irodori/elementary02/pdf.php\n日产横滨工厂
+ （日）：https://www.universal-robots.com/ja/case-stories/nissan-motor-
+ company/\n日产横滨工厂（英）：https://www.universal-robots.com/c
+ ase-stories/nissan-motor-company/\n乾杯：https://www.uta-net.com/song/1
+ 432/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-03-08-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:W10 | 谁在买，谁在用
+DESCRIPTION:日语：初2 第3、4课。用“能、不能、请不要”
+ 说三句话。\n歌曲：長渕剛《乾杯》：核对词形、分句，
+ 去掉旋律读\n传播：读 OpenStax 4.2，分别写工程师、厂长
+ 和采购的问题。\n教育：同一个节拍问题，写给新员工和
+ 工艺工程师各一版。\n本周留下：三行购买决策表：角色
+ 、顾虑、需要的证据。\n初级2：https://jpfbj.cn/irodori/element
+ ary02/pdf.php\n企业采购决策：https://openstax.org/books/principles-
+ marketing/pages/4-2-buyers-and-buying-situations-in-a-b2b-market\n日产
+ 横滨工厂（日）：https://www.universal-robots.com/ja/case-stories/n
+ issan-motor-company/\n乾杯：https://www.uta-net.com/song/1432/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-03-15-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:W11 | 演示失败也能讲明白
+DESCRIPTION:日语：初2 第5至7课：建议、经历、条件。模拟
+ 下雨后更改集合地点。\n歌曲：長渕剛《乾杯》：换成工
+ 作里的两句话\n传播：给展会演示写开场，明确演示后希
+ 望客户做什么。\n教育：设计一次预测：某工序偶尔超时
+ 会如何影响排队？别把猜想写成实测。\n本周留下：作品
+  C 初版：90 秒演示稿，加一张演示出错时可用的静态图
+ 。\n初级2：https://jpfbj.cn/irodori/elementary02/pdf.php\nSereact 产
+ 品营销：https://jobs.ashbyhq.com/sereact/d613fab7-a23b-44da-872f-49aad
+ c20ec53/\n日产横滨工厂（英）：https://www.universal-robots.com/c
+ ase-stories/nissan-motor-company/\n乾杯：https://www.uta-net.com/song/1
+ 432/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-03-22-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:W12 | 第一轮职业试讲
+DESCRIPTION:日语：初2 第8、9课。听活动安排，写时间、地
+ 点和例外情况。\n歌曲：長渕剛《乾杯》：隔天背出，另
+ 找一段日常对话检验\n传播：A、B、C 各讲两分钟，解释
+ 为什么没有选择另一种方案。\n教育：让听者复述，记录
+ 一次没听懂和一次理解错的地方。\n本周留下：给一位同
+ 行或成人朋友看，收三条具体反馈。没有反馈时先做录
+ 屏自评。\n初级2：https://jpfbj.cn/irodori/elementary02/pdf.php\n博
+ 世技术传播：https://jobs.smartrecruiters.com/BoschGroup/744000126933
+ 609--xc\n乐高学习设计：https://www.lego.com/en-gb/careers/stories/m
+ eet-andy-senior-learning-design-manager\n乾杯：https://www.uta-net.com/
+ song/1432/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-03-29-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:W13 | 第一季度复盘
+DESCRIPTION:日语：初2 第10、11课。做短版 N4 分项测验，记
+ 录耗时。\n歌曲：THE ROLLING GIRLS《人にやさしく》：盲听
+ 并圈出一段\n传播：给三份作品分别打分：想不想再做、
+ 外部反馈、目标岗位缺口。\n教育：对照第 1 周的标准，
+ 删去无法用证据支撑的教育结论。\n本周留下：各存一份
+ 可分享的匿名版。选第二季度最值得补的一项能力。\n初
+ 级2：https://jpfbj.cn/irodori/elementary02/pdf.php\nJLPT 题型：https:
+ //www.jlpt.jp/samples/forlearners.html\n目标与评价：https://www.cmu.
+ edu/teaching/assessment/basics/alignment.html\n人にやさしく：https:
+ //www.uta-net.com/song/178589/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-04-05-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270405
+DTEND;VALUE=DATE:20270406
+SUMMARY:W14 | 如何量化“看懂了”
+DESCRIPTION:日语：初2 第12、13课。用「やすい／にくい」比
+ 较两个产品。\n歌曲：THE ROLLING GIRLS《人にやさしく》：
+ 核对词形、分句，去掉旋律读\n传播：读《社会研究方法
+ 》测量。把“看懂广告”拆成记得品牌、记得卖点、能
+ 复述证据。\n教育：设计一道相似题和一道换情境的题，
+ 分开报告对错。\n本周留下：列指标定义：分母、分子、
+ 观察时间、排除条件。\n初级2：https://jpfbj.cn/irodori/element
+ ary02/pdf.php\n目标与评价：https://www.cmu.edu/teaching/assessment/b
+ asics/alignment.html\n统计学教材：https://openintro.org/book/os/\n
+ 人にやさしく：https://www.uta-net.com/song/178589/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-04-12-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270413
+SUMMARY:W15 | 反例从哪里来
+DESCRIPTION:日语：初2 第14、15课。复习请求与说明，用三句
+ 描述故障。\n歌曲：THE ROLLING GIRLS《人にやさしく》：换
+ 成工作里的两句话\n传播：看 10 条公开汽车评论，先写
+ 分类规则，再开始编码。\n教育：对家长评论做同样处理
+ ，找一条会打破原分类的评论。\n本周留下：保留一张编
+ 码表和一次规则修订记录。不要把评论比例当市场占比
+ 。\n初级2：https://jpfbj.cn/irodori/elementary02/pdf.php\n不平等的
+ 童年：https://www.ucpress.edu/book/9780520271425/unequal-childhoods\n
+ 人にやさしく：https://www.uta-net.com/song/178589/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-04-19-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270419
+DTEND;VALUE=DATE:20270420
+SUMMARY:W16 | 第一次完整检查
+DESCRIPTION:日语：初2 第16至18课，按需选听；做 N4 计时诊
+ 断，先按时停笔再复听。\n歌曲：THE ROLLING GIRLS《人にや
+ さしく》：隔天背出，另找一段日常对话检验\n传播：拿
+ 上周的汽车评论检查样本偏差：谁不会去这家论坛留言
+ ？\n教育：读《不平等的童年》一个家庭片段，分清资源
+ 、学校要求和个人努力。\n本周留下：N4 分项记录；决定
+ 下四周补基础还是提前做 N3。\nJLPT 官方题册：https://www.j
+ lpt.jp/samples/sampleindex.html\n不平等的童年：https://www.ucpress.
+ edu/book/9780520271425/unequal-childhoods\n人にやさしく：https://ww
+ w.uta-net.com/song/178589/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-04-26-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270426
+DTEND;VALUE=DATE:20270427
+SUMMARY:W17 | 弹性周：检验记忆
+DESCRIPTION:日语：补最弱的动词变化。若无明显短板，试 N3
+  样题，不动正式套题。\n歌曲：KOKIA《私にできること》
+ ：盲听并圈出一段\n传播：记录一段广告在一天后还记得
+ 什么。\n教育：读提取研究摘要。两段日语分别重读和闭
+ 卷回忆，隔两天再测。\n本周留下：把“没回忆出来”和
+ “不认识”分开记。下周只补最弱项。\nJLPT 题型：https:/
+ /www.jlpt.jp/samples/forlearners.html\n提取研究：https://pubmed.ncbi.
+ nlm.nih.gov/16507066/\n私にできること：https://www.uta-net.com/son
+ g/73815/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-05-03-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:W18 | 到底是谁教得好
+DESCRIPTION:日语：N4 补缺：授受、助词、修饰语。听一段转
+ 述，标出人物关系。\n歌曲：KOKIA《私にできること》：
+ 核对词形、分句，去掉旋律读\n传播：读传播效果和框架
+ 。把“名校录取多”和“教学增值”分开。\n教育：画生
+ 源、家庭投入、教学与成绩的关系图，想一种更公平的
+ 比较。\n本周留下：一段 90 秒脚本：为什么只看录取人
+ 数还不够？不引用未经核实的数字。\n附录与练习：https:
+ //jpfbj.cn/irodori/resources/resources.php\n框架研究：https://academi
+ c.oup.com/joc/article-abstract/43/4/51/4160153\n不平等的童年：https
+ ://www.ucpress.edu/book/9780520271425/unequal-childhoods\n私にできる
+ こと：https://www.uta-net.com/song/73815/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-05-10-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
+SUMMARY:W19 | 学生喜欢和学生学会
+DESCRIPTION:日语：N4 补缺：听力转折和否定。第一遍写最终
+ 决定。\n歌曲：KOKIA《私にできること》：换成工作里的
+ 两句话\n传播：看两个标题，预测哪一个更可能被转发，
+ 哪一个更容易被准确转述。\n教育：读主动学习研究，记
+ 录对象、比较、结果，写清不能直接外推到哪些孩子。\n
+ 本周留下：一页研究卡，附家长能听懂的 3 句话。\n学习
+ 感受与效果：https://pubmed.ncbi.nlm.nih.gov/31484770/\n传播学概
+ 论：https://www.icourse163.org/course/ECNU-1002840005\n私にできる
+ こと：https://www.uta-net.com/song/73815/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-05-17-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:W20 | 基础验收
+DESCRIPTION:日语：做一套不同的 N4 计时题。若已达标，用 N
+ 3 专项题测基线。\n歌曲：KOKIA《私にできること》：隔
+ 天背出，另找一段日常对话检验\n传播：把第18周的开头
+ 改两版，只改一个因素。\n教育：把“有用”拆成当天能
+ 做、一周后能做、换情境还能做。\n本周留下：记录验收
+ 结果和未来四周课时调整，定下口播终稿。\nJLPT 官方题
+ 册：https://www.jlpt.jp/samples/sampleindex.html\n课堂证据指南：h
+ ttps://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf\n私にでき
+ ること：https://www.uta-net.com/song/73815/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-05-24-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270524
+DTEND;VALUE=DATE:20270525
+SUMMARY:W21 | 定位取舍
+DESCRIPTION:日语：N3 语法第1组。做题时划出主句，分辨事
+ 实和判断。\n歌曲：家入レオ《もし君を許せたら》：盲
+ 听并圈出一段\n传播：重看 MIT 第1讲，写“和什么比、为
+ 谁、赢在哪、凭什么”。\n教育：以旧知识激活为切口，
+ 给客户解释一个陌生参数。\n本周留下：确定汽车提案唯
+ 一主张，并写明放弃了哪个卖点。\nTRY!：https://www.ask-book
+ s.com/jlpt-try/\nMIT 营销讲义：https://ocw.mit.edu/courses/15-810-mar
+ keting-management-analytics-frameworks-and-applications-fall-2015/pages/le
+ cture-notes/\n知识与推理：https://www.nationalacademies.org/read/247
+ 83/chapter/7\nもし君を許せたら：https://www.uta-net.com/song/2524
+ 40/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-05-31-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270601
+SUMMARY:W22 | 从访谈到简报
+DESCRIPTION:日语：N3 语法第2组。读两篇短通知，找改期条
+ 件。\n歌曲：家入レオ《もし君を許せたら》：核对词形
+ 、分句，去掉旋律读\n传播：读 Jon Steel 的研究与简报部
+ 分，把用户描述翻成一个创意任务。\n教育：用追问检查
+ 受访者是觉得有用，还是确实用过。\n本周留下：一页简
+ 报第二版：受众、情境、阻力、主张、证据、动作。\nTRY
+ !：https://www.ask-books.com/jlpt-try/\n创意策划：https://www.wiley.
+ com/en-us/truth-lies-and-advertising-the-art-of-account-planning-p-9780471
+ 189626\n车主声音：https://toyota.jp/info/sientavoice/\nもし君を
+ 許せたら：https://www.uta-net.com/song/252440/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-06-07-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270607
+DTEND;VALUE=DATE:20270608
+SUMMARY:W23 | 品牌和品类能否分开
+DESCRIPTION:日语：N3 语法第3组。听短对话，写最终选择及
+ 排除另一项的原因。\n歌曲：家入レオ《もし君を許せた
+ ら》：换成工作里的两句话\n传播：读 MINI 案例，遮住品
+ 牌标志，找哪些创意仍指向这个品牌。\n教育：参考注意
+ 与记忆，把无关装饰从一页课件或广告上移除。\n本周留
+ 下：为家庭车写两种创意方向：一个动作演示，一个故
+ 事。\nTRY!：https://www.ask-books.com/jlpt-try/\nMINI 案例：https://
+ current.effie.org/downloads/org_downloads/mini_case.pdf\n教育心理学
+ ：https://www.icourse163.org/course/BNU-1470417183\nもし君を許せた
+ ら：https://www.uta-net.com/song/252440/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-06-14-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270615
+SUMMARY:W24 | 讲给不同的人听
+DESCRIPTION:日语：N3 语法第4组。录音讲一次比较和推荐。\n
+ 歌曲：家入レオ《もし君を許せたら》：隔天背出，另
+ 找一段日常对话检验\n传播：把同一主张改写为短视频、
+ 搜索问答、销售口述三版。\n教育：让一位朋友复述一个
+ 版本，记录漏掉的条件。\n本周留下：交 3 条渠道文案和
+ 一张禁止夸大的表述清单。\nTRY!：https://www.ask-books.com/jlp
+ t-try/\nMIT 营销讲义：https://ocw.mit.edu/courses/15-810-marketing-ma
+ nagement-analytics-frameworks-and-applications-fall-2015/pages/lecture-not
+ es/\n数英作品：https://www.digitaling.com/projects/26037.html\nもし
+ 君を許せたら：https://www.uta-net.com/song/252440/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-06-21-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270621
+DTEND;VALUE=DATE:20270622
+SUMMARY:W25 | 从观看到预约
+DESCRIPTION:日语：N3 语法第5组。限时读两则网页信息，定
+ 位例外。\n歌曲：長渕剛《しあわせになろうよ》：盲听
+ 并圈出一段\n传播：读 MIT 第14讲。分配发现、比较、预
+ 约三个阶段的媒体任务。\n教育：用形成性评价思路，写
+ 出每一步下一步该调整什么。\n本周留下：画触点图，标
+ 清曝光、有效线索、试驾到场之间的口径。\nTRY!：https://
+ www.ask-books.com/jlpt-try/\nMIT 营销讲义：https://ocw.mit.edu/course
+ s/15-810-marketing-management-analytics-frameworks-and-applications-fall-2
+ 015/pages/lecture-notes/\n反馈工具箱：https://educationendowmentfoun
+ dation.org.uk/education-evidence/teaching-learning-toolkit/feedback\nし
+ あわせになろうよ：https://www.uta-net.com/song/17260/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-06-28-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270628
+DTEND;VALUE=DATE:20270629
+SUMMARY:W26 | 半年评审
+DESCRIPTION:日语：N3 语法第6组。做三科短测，与第一次 N3 
+ 诊断比错因。\n歌曲：長渕剛《しあわせになろうよ》：
+ 核对词形、分句，去掉旋律读\n传播：用 8 分钟讲一遍提
+ 案，请对方只问反对意见。\n教育：对方如果没听懂，区
+ 分信息顺序、术语和证据不足。\n本周留下：保留讲解录
+ 音和三处修改。决定下半年投递的两个岗位关键词。\nTRY
+ !：https://www.ask-books.com/jlpt-try/\n博世技术传播：https://jobs
+ .smartrecruiters.com/BoschGroup/744000126933609--xc\nSereact 产品营销
+ ：https://jobs.ashbyhq.com/sereact/d613fab7-a23b-44da-872f-49aadc20ec53/\
+ nしあわせになろうよ：https://www.uta-net.com/song/17260/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-07-05-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270705
+DTEND;VALUE=DATE:20270706
+SUMMARY:W27 | 算清一笔投放账
+DESCRIPTION:日语：N3 语法第7组。听折扣、数量和日期。\n歌
+ 曲：長渕剛《しあわせになろうよ》：换成工作里的两
+ 句话\n传播：用模拟预算比较两渠道的点击成本、有效线
+ 索成本和到店成本。\n教育：用同样的分母意识复核完课
+ 率和独立答对率。\n本周留下：算出为什么点击便宜的渠
+ 道可能一次到店更贵。写出投放决定。\nTRY!：https://www.as
+ k-books.com/jlpt-try/\nGA4 示例：https://support.google.com/analytics/a
+ nswer/6367342?hl=zh-Hans\nしあわせになろうよ：https://www.uta-ne
+ t.com/song/17260/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-07-12-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270712
+DTEND;VALUE=DATE:20270713
+SUMMARY:W28 | 创意的课堂测试
+DESCRIPTION:日语：N3 语法第8组。回看前八组，给三个易混
+ 点各造两句。\n歌曲：長渕剛《しあわせになろうよ》：
+ 隔天背出，另找一段日常对话检验\n传播：把 15 秒脚本
+ 画成六格，分别标时间、画面、声音。\n教育：找人看一
+ 次后复述卖点和适用条件，记录误读。\n本周留下：六格
+ 脚本和一版修改，无法拍摄可以旁白配静态分镜。\nTRY!
+ ：https://www.ask-books.com/jlpt-try/\nSienta 产品页：https://toyota.
+ jp/sienta/usability/\n目标与评价：https://www.cmu.edu/teaching/asses
+ sment/basics/alignment.html\nしあわせになろうよ：https://www.uta
+ -net.com/song/17260/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-07-19-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270719
+DTEND;VALUE=DATE:20270720
+SUMMARY:W29 | 相关还是增量
+DESCRIPTION:日语：N3 语法第9组。听讲话人的理由，不照抄
+ 关键词。\n歌曲：THE ROLLING GIRLS《1000のバイオリン》：盲
+ 听并圈出一段\n传播：读 eBay 广告实验，比较有广告、没
+ 广告和本来就会买。\n教育：设计延迟测验，写明如何处
+ 理缺席的学习者。\n本周留下：一页测试方案：对照、分
+ 组、主要指标、停止规则、解释边界。\nTRY!：https://www.as
+ k-books.com/jlpt-try/\n广告增量实验：https://www.nber.org/papers/w2
+ 0171\nGoogle 随机对照：https://support.google.com/displayvideo/answer
+ /16804790?hl=zh-Hans\n1000のバイオリン：https://www.uta-net.com/son
+ g/178587/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-07-26-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270726
+DTEND;VALUE=DATE:20270727
+SUMMARY:W30 | 交付汽车提案
+DESCRIPTION:日语：N3 语法第10组。计时做信息检索和听力专
+ 项。\n歌曲：THE ROLLING GIRLS《1000のバイオリン》：核对词
+ 形、分句，去掉旋律读\n传播：用 6 页讲完问题、洞察、
+ 定位、创意、渠道、衡量。\n教育：请不懂车的人听，记
+ 下哪一个术语要重写。\n本周留下：作品 B 定稿。保留产
+ 品参数原始链接，清楚标示模拟预算。\nTRY!：https://www.as
+ k-books.com/jlpt-try/\nSienta 产品页：https://toyota.jp/sienta/usabili
+ ty/\nMIT 营销讲义：https://ocw.mit.edu/courses/15-810-marketing-manag
+ ement-analytics-frameworks-and-applications-fall-2015/pages/lecture-notes/
+ \n1000のバイオリン：https://www.uta-net.com/song/178587/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-08-02-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:W31 | 读一页工厂日文
+DESCRIPTION:日语：N3 语法第11组。先读日产案例日文小标题
+ 和一段，标出动作主体。\n歌曲：THE ROLLING GIRLS《1000のバ
+ イオリン》：换成工作里的两句话\n传播：用英文页核对
+ 工序。不把供应商说法写成独立验证。\n教育：从“能转
+ 动”改写为“能够完成哪一步操作”。\n本周留下：整理
+  8 个日中术语，每条附工序或动作解释。\nTRY!：https://www
+ .ask-books.com/jlpt-try/\n日产横滨工厂（日）：https://www.univer
+ sal-robots.com/ja/case-stories/nissan-motor-company/\n日产横滨工厂
+ （英）：https://www.universal-robots.com/case-stories/nissan-motor-com
+ pany/\n1000のバイオリン：https://www.uta-net.com/song/178587/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-08-09-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270809
+DTEND;VALUE=DATE:20270810
+SUMMARY:W32 | 车间负责人会追问什么
+DESCRIPTION:日语：N3 语法第12组。对设备提出两条条件和一
+ 个疑问。查大陆报名公告。\n歌曲：THE ROLLING GIRLS《1000の
+ バイオリン》：隔天背出，另找一段日常对话检验\n传播
+ ：按工程、生产、采购写三份简短答疑。\n教育：做一张
+ 故障情境卡：什么情况说明演示没有成功？\n本周留下：
+ 一页异议清单；补测缺失的条件写“待确认”，不填猜
+ 测。\nTRY!：https://www.ask-books.com/jlpt-try/\n大陆报考：https:/
+ /jlpt.neea.edu.cn/\n企业采购决策：https://openstax.org/books/princi
+ ples-marketing/pages/4-2-buyers-and-buying-situations-in-a-b2b-market\n装
+ 配案例库：https://www.universal-robots.com/ja/applications/assembly/\
+ n1000のバイオリン：https://www.uta-net.com/song/178587/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-08-16-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270816
+DTEND;VALUE=DATE:20270817
+SUMMARY:W33 | 采购需要的账
+DESCRIPTION:日语：N3 语法第13组。练听时间、频率、上下限
+ 。\n歌曲：KOKIA《かわらないこと〜since 1976〜》：盲听并
+ 圈出一段\n传播：做一版设备投资回收期试算，区分安装
+ 、集成、停机、维护和可兑现收益。\n教育：给没有财务
+ 背景的人解释为什么缩短动作时间不等于省掉一个岗位
+ 。\n本周留下：一张三情景表，设备金额和假设全部用模
+ 拟数据标识。\nTRY!：https://www.ask-books.com/jlpt-try/\n工业产
+ 品营销：https://job-boards.greenhouse.io/crossnokaye/jobs/6284324004\n
+ 日产横滨工厂（英）：https://www.universal-robots.com/case-storie
+ s/nissan-motor-company/\nかわらないこと〜since 1976〜：https://w
+ ww.uta-net.com/song/17243/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-08-23-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270823
+DTEND;VALUE=DATE:20270824
+SUMMARY:W34 | 能否清楚演示
+DESCRIPTION:日语：N3 语法第14组。对比口语和书面通知。查
+ 询考点与报名开放时间。\n歌曲：KOKIA《かわらないこと
+ 〜since 1976〜》：核对词形、分句，去掉旋律读\n传播：
+ 参考产品营销职责，写一段展会演示流程。\n教育：在揭
+ 晓前让观众先判断哪一步会出现瓶颈。\n本周留下：交 90
+  秒现场口播、无设备备选演示及 3 个高频问题。\nTRY!：h
+ ttps://www.ask-books.com/jlpt-try/\n大陆报考：https://jlpt.neea.edu.c
+ n/\nSereact 产品营销：https://jobs.ashbyhq.com/sereact/d613fab7-a23b-
+ 44da-872f-49aadc20ec53/\nかわらないこと〜since 1976〜：https://w
+ ww.uta-net.com/song/17243/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-08-30-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270830
+DTEND;VALUE=DATE:20270831
+SUMMARY:W35 | 验证与试点
+DESCRIPTION:日语：N3 语法第15组。练总结对话中没有明确说
+ 出的意图。\n歌曲：KOKIA《かわらないこと〜since 1976〜》
+ ：换成工作里的两句话\n传播：拟首个客户试点：条件、
+ 验收、失败退出、下一步。\n教育：给验收标准加反例：
+ 平均变快但异常停机增加怎么办？\n本周留下：一页试点
+ 协议草图，明确哪些结果尚未取得。\nTRY!：https://www.ask-b
+ ooks.com/jlpt-try/\n日产横滨工厂（日）：https://www.universal-ro
+ bots.com/ja/case-stories/nissan-motor-company/\n企业采购决策：https
+ ://openstax.org/books/principles-marketing/pages/4-2-buyers-and-buying-sit
+ uations-in-a-b2b-market\nかわらないこと〜since 1976〜：https://w
+ ww.uta-net.com/song/17243/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-09-06-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270906
+DTEND;VALUE=DATE:20270907
+SUMMARY:W36 | 交付机器人案例
+DESCRIPTION:日语：N3 语法第16组。结清未学项目，三科做各
+ 自短测，决定强化项。\n歌曲：KOKIA《かわらないこと〜s
+ ince 1976〜》：隔天背出，另找一段日常对话检验\n传播：
+ 按工序、客户、效果、限制、试点重排提案。\n教育：将
+ 一页技术说明改成新员工培训卡，交给非专业听众试读
+ 。\n本周留下：作品 C 定稿：演示、采购账、技术答疑。
+ 若报考再看报名通知。\nTRY!：https://www.ask-books.com/jlpt-try/
+ \n大陆报考：https://jlpt.neea.edu.cn/\n日产横滨工厂（日）：
+ https://www.universal-robots.com/ja/case-stories/nissan-motor-company/\nSe
+ react 产品营销：https://jobs.ashbyhq.com/sereact/d613fab7-a23b-44da-8
+ 72f-49aadc20ec53/\nかわらないこと〜since 1976〜：https://www.uta
+ -net.com/song/17243/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-09-13-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+SUMMARY:W37 | 回到教培：明确迁移
+DESCRIPTION:日语：读解专项：短文、通知、检索；每题标证
+ 据句。\n歌曲：家入レオ《ずっと、ふたりで》：盲听并
+ 圈出一段\n传播：提炼一条家长关心的问题，不能直接诉
+ 诸焦虑。\n教育：对照课标和逆向设计，换成不同尺寸的
+ 仓库货格题。\n本周留下：一页目标与验收：学生说得清
+ 、独立做、换情境做。\nN3读解：https://www.3anet.co.jp/np/book
+ s/3614/\n信息科技课标：https://www.moe.gov.cn/srcsite/A26/s8001/202
+ 204/W020220420582361024968.pdf\n逆向设计：https://ascd.org/books/unde
+ rstanding-by-design-expanded-2nd-edition\nずっと、ふたりで：https
+ ://www.uta-net.com/song/232463/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-09-20-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270920
+DTEND;VALUE=DATE:20270921
+SUMMARY:W38 | 哪一步该给反馈
+DESCRIPTION:日语：听力专项：先读题目任务，再听角色要求
+ ，检查是否改口。\n歌曲：家入レオ《ずっと、ふたりで
+ 》：核对词形、分句，去掉旋律读\n传播：将错误提示分
+ 别写给老师和学生。\n教育：比较直接公布答案和提醒换
+ 行两种反馈。\n本周留下：用 PRIMM 写 10 分钟微课，加入
+ 一次猜测和一次主动纠错。\nN3听解：https://www.3anet.co.jp/n
+ p/books/3644/\n反馈工具箱：https://educationendowmentfoundation.org.
+ uk/education-evidence/teaching-learning-toolkit/feedback\n编程教学：h
+ ttps://www.raspberrypi.org/teach/pedagogy\nずっと、ふたりで：http
+ s://www.uta-net.com/song/232463/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-09-27-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20270927
+DTEND;VALUE=DATE:20270928
+SUMMARY:W39 | 第三季度评审
+DESCRIPTION:日语：做一套陌生 N3 商业模拟卷，先计时后复
+ 听，记录三项。\n歌曲：家入レオ《ずっと、ふたりで》
+ ：换成工作里的两句话\n传播：列出三种岗位各最常被问
+ 的一个问题。\n教育：试讲后根据错因改动一次。无真实
+ 学员时标明模拟走查。\n本周留下：三项各选一个最需要
+ 修正的问题；删掉与目标岗位无关的页面。\n题型和时间
+ ：https://www.jlpt.jp/reference/pdf/guide_2025.pdf#page=2\n目标与评
+ 价：https://www.cmu.edu/teaching/assessment/basics/alignment.html\n乐
+ 高学习设计：https://www.lego.com/en-gb/careers/stories/meet-andy-sen
+ ior-learning-design-manager\nずっと、ふたりで：https://www.uta-ne
+ t.com/song/232463/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-10-04-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20271004
+DTEND;VALUE=DATE:20271005
+SUMMARY:W40 | 弹性周：作品 A 交付
+DESCRIPTION:日语：只修上次错误，不做新整卷。用一段普通
+ 对话检查是否还要字幕。\n歌曲：家入レオ《ずっと、ふ
+ たりで》：隔天背出，另找一段日常对话检验\n传播：用
+ 一封 150 字家长信解释本节课能证明什么。\n教育：把教
+ 案交给另一位老师，或自己隔三天不看备注重讲。\n本周
+ 留下：作品 A 定稿：微课、评分表、两次测验、家长信
+ 、修改说明。\n目标与评价：https://www.cmu.edu/teaching/assessm
+ ent/basics/alignment.html\n编程教学：https://www.raspberrypi.org/teac
+ h/pedagogy\nずっと、ふたりで：https://www.uta-net.com/song/232463
+ /
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-10-11-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20271011
+DTEND;VALUE=DATE:20271012
+SUMMARY:W41 | 选择主投方向
+DESCRIPTION:日语：词汇专项：从错题找最常混的 20 个搭配
+ ，做两次延迟回忆。\n歌曲：長渕剛《とんぼ》：盲听并
+ 圈出一段\n传播：按三类岗位各找两个新岗位，标频繁出
+ 现的动词与要求。\n教育：把作品按“我会做什么、证据
+ 、还缺什么”列为三列。\n本周留下：敲定一个主投方向
+ 和一个备用方向；日语报名状态核查。\n大陆报考：https:
+ //jlpt.neea.edu.cn/\n博世技术传播：https://jobs.smartrecruiters.com
+ /BoschGroup/744000126933609--xc\nSereact 产品营销：https://jobs.ashby
+ hq.com/sereact/d613fab7-a23b-44da-872f-49aadc20ec53/\n乐高学习设计
+ ：https://www.lego.com/en-gb/careers/stories/meet-andy-senior-learning-de
+ sign-manager\nとんぼ：https://www.uta-net.com/song/3328/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-10-18-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20271018
+DTEND;VALUE=DATE:20271019
+SUMMARY:W42 | 把学术概念讲明白
+DESCRIPTION:日语：模考 2：陌生卷。统计听力中漏掉的否定
+ 和转折。\n歌曲：長渕剛《とんぼ》：核对词形、分句，
+ 去掉旋律读\n传播：用框架、受众或传播效果解释一个现
+ 象，不在口播里堆术语。\n教育：检验一个教育主张，找
+ 适用范围和一个可能的反例。\n本周留下：发给一位同行
+ 三分钟录音，问哪里需要证据。\nJLPT 官方题册：https://ww
+ w.jlpt.jp/samples/sampleindex.html\n框架研究：https://academic.oup.co
+ m/joc/article-abstract/43/4/51/4160153\n学习感受与效果：https://pu
+ bmed.ncbi.nlm.nih.gov/31484770/\nとんぼ：https://www.uta-net.com/song/
+ 3328/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-10-25-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20271025
+DTEND;VALUE=DATE:20271026
+SUMMARY:W43 | 反方质询
+DESCRIPTION:日语：读解专项：计时重做长文，解释为什么另
+ 外两个选项不成立。\n歌曲：長渕剛《とんぼ》：换成工
+ 作里的两句话\n传播：广告方向回应“为什么不用另一卖
+ 点”；教培方向回应“凭什么说有效”。\n教育：把口头
+ 反驳改成一次测试。\n本周留下：准备 5 个尖锐面试问题
+ 及每题 45 秒回答。\nN3读解：https://www.3anet.co.jp/np/books/361
+ 4/\nMINI 案例：https://current.effie.org/downloads/org_downloads/mini_c
+ ase.pdf\n课堂证据指南：https://ies.ed.gov/ncee/wwc/Docs/PracticeGui
+ de/20072004.pdf\nとんぼ：https://www.uta-net.com/song/3328/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-11-01-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:W44 | 模拟提案
+DESCRIPTION:日语：模考 3：未用过的官方卷或等长模拟卷。
+ 分析连续两次最薄弱项。\n歌曲：長渕剛《とんぼ》：隔
+ 天背出，另找一段日常对话检验\n传播：给主作品做 3 页
+ 快版。删掉只介绍背景的页。\n教育：把复杂概念讲成一
+ 句话和一个例子。\n本周留下：录一次 5 分钟答辩，保留
+ 一处听完反馈后的修改。\nJLPT 官方题册：https://www.jlpt.jp
+ /samples/sampleindex.html\n博世技术传播：https://jobs.smartrecruite
+ rs.com/BoschGroup/744000126933609--xc\n乐高学习设计：https://www.le
+ go.com/en-gb/careers/stories/meet-andy-senior-learning-design-manager\nと
+ んぼ：https://www.uta-net.com/song/3328/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-11-08-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20271108
+DTEND;VALUE=DATE:20271109
+SUMMARY:W45 | 优先补最弱项
+DESCRIPTION:日语：两次最弱分项限时练习。若报考，核对准
+ 考证、考点和时间。\n传播：只看一个新竞品，用它挑战
+ 原主张。\n教育：用提取练习检查自己的日语错因，不加
+ 新歌。\n本周留下：只改主作品最弱的一页，其余专业学
+ 习时间让给日语。\n大陆报考：https://jlpt.neea.edu.cn/\n提取
+ 研究：https://pubmed.ncbi.nlm.nih.gov/16507066/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-11-15-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20271115
+DTEND;VALUE=DATE:20271116
+SUMMARY:W46 | 最后一次压力测试
+DESCRIPTION:日语：模考 4：留用的第二套官方题或全新模拟
+ 题，按三个时间段连续完成。\n传播：复听一次提案，记
+ 录一个模糊说法。\n教育：用一张表复盘错因占比。\n本
+ 周留下：写一页考前提醒，弱科挑十道错题。\nJLPT 官方
+ 题册：https://www.jlpt.jp/samples/sampleindex.html\n题型和时间：h
+ ttps://www.jlpt.jp/reference/pdf/guide_2025.pdf#page=2
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-11-22-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20271122
+DTEND;VALUE=DATE:20271123
+SUMMARY:W47 | 从套题退回日常
+DESCRIPTION:日语：换一个陌生说话人听两次。短文限时不查
+ 词，只复习反复错的语法。\n传播：复核引用、图片来源
+ 和行业用词。\n教育：检查作品中是否把自评当成真实效
+ 果。\n本周留下：删去无法证实的数据；把日语报名信息
+ 与日程再核一次。\n大陆报考：https://jlpt.neea.edu.cn/\nN3听
+ 解：https://www.3anet.co.jp/np/books/3644/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-11-29-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20271129
+DTEND;VALUE=DATE:20271130
+SUMMARY:W48 | 年末能力检查
+DESCRIPTION:日语：若临近考试按公告安排；不报考就完成自
+ 测。不要在实考前一天硬做整卷。\n传播：读 1 页汽车或
+ 机器人日文，标 3 个动作词。\n教育：讲清一项技术适用
+ 的条件。\n本周留下：把三科原始正确率、时间与一段口
+ 语分开存档。实考日期以通知为准。\n大陆报考：https://j
+ lpt.neea.edu.cn/\nSienta 产品页：https://toyota.jp/sienta/usability/\n
+ 日产横滨工厂（日）：https://www.universal-robots.com/ja/case-sto
+ ries/nissan-motor-company/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-12-06-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20271206
+DTEND;VALUE=DATE:20271207
+SUMMARY:W49 | 回到喜欢的音乐
+DESCRIPTION:日语：取《終わらない歌》15 秒，用不带旋律的
+ 声音复述要点。\n歌曲：THE ROLLING GIRLS《終わらない歌》
+ ：盲听并圈出一段\n传播：广告主线重做一次客户简报；
+ 教育主线重做一次公开课开场。\n教育：给改动配一道检
+ 验问题。\n本周留下：选一份对外展示作品，写开头 100 
+ 字。若考试在本周，歌顺延。\n创意策划：https://www.wiley.
+ com/en-us/truth-lies-and-advertising-the-art-of-account-planning-p-9780471
+ 189626\n逆向设计：https://ascd.org/books/understanding-by-design-expa
+ nded-2nd-edition\n終わらない歌：https://www.uta-net.com/song/183275
+ /
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-12-13-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20271213
+DTEND;VALUE=DATE:20271214
+SUMMARY:W50 | 用日文材料解决问题
+DESCRIPTION:日语：从 Sienta 页面或日产案例选一段，先写中
+ 文摘要再查词核对。\n歌曲：THE ROLLING GIRLS《終わらない
+ 歌》：核对词形、分句，去掉旋律读\n传播：把摘要改成
+ 面向客户的中文提案。\n教育：列出初学者最容易理解错
+ 的 3 个词。\n本周留下：交一张日中对照材料卡，不按逐
+ 词翻译评分。\nSienta 产品页：https://toyota.jp/sienta/usability/
+ \n日产横滨工厂（日）：https://www.universal-robots.com/ja/case-s
+ tories/nissan-motor-company/\n日产横滨工厂（英）：https://www.un
+ iversal-robots.com/case-stories/nissan-motor-company/\n終わらない歌
+ ：https://www.uta-net.com/song/183275/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-12-20-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20271220
+DTEND;VALUE=DATE:20271221
+SUMMARY:W51 | 重新看起点
+DESCRIPTION:日语：重录第一天的自我介绍；再听一段完全没
+ 练过的日常对话。\n歌曲：THE ROLLING GIRLS《終わらない歌
+ 》：换成工作里的两句话\n传播：对照年初和现在的广告
+ 分析，写出改得最有价值的一处。\n教育：分别给第一次
+ 和最后一次课评分，说明尺度是否一致。\n本周留下：完
+ 成作品集目录、个人贡献、证据页、三份短版作品。\n分
+ 级读物：https://tadoku.org/japanese/en/free-books-en/\n目标与评价
+ ：https://www.cmu.edu/teaching/assessment/basics/alignment.html\n終わ
+ らない歌：https://www.uta-net.com/song/183275/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jp-ce-2027-12-27-37b318cb@study.local
+DTSTAMP:20261217T030000Z
+DTSTART;VALUE=DATE:20271227
+DTEND;VALUE=DATE:20271228
+SUMMARY:W52 | 年度结案
+DESCRIPTION:日语：做三分钟日语自述，允许停顿，保留录音
+ 与次年补缺清单。\n歌曲：THE ROLLING GIRLS《終わらない歌
+ 》：隔天背出，另找一段日常对话检验\n传播：讲一次五
+ 分钟正式提案，明确想争取什么岗位。\n教育：解释一个
+ 改过主意的教学判断和改变它的证据。\n本周留下：12 月
+  31 日前归档；复盘一年只留三个问题。最后一周少两天
+ ，不补时。\n博世技术传播：https://jobs.smartrecruiters.com/Bos
+ chGroup/744000126933609--xc\nSereact 产品营销：https://jobs.ashbyhq.c
+ om/sereact/d613fab7-a23b-44da-872f-49aadc20ec53/\n乐高学习设计：htt
+ ps://www.lego.com/en-gb/careers/stories/meet-andy-senior-learning-design-m
+ anager\n終わらない歌：https://www.uta-net.com/song/183275/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
