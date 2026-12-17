@@ -1,7 +1,7 @@
 'use strict';
 const studioTabs=[
   ['kana','五十音图','LayoutGrid'],['song','歌词精读','Music2'],['listen','听力训练','Headphones'],
-  ['media','传播学','MessageSquare'],['edu','教育学','GraduationCap'],['job','职业实战','Compass']
+  ['media','传播学','MessageSquare'],['edu','教育学','GraduationCap'],['market','市场案例','BookOpen'],['job','职业实战','Compass']
 ];
 const studioGet=key=>state.studio?.[key]||'';
 function studioSet(key,value){
@@ -11,6 +11,9 @@ function studioSet(key,value){
 function validStudio(s){
   return s===undefined||s&&typeof s==='object'&&!Array.isArray(s)&&
     (!s.speed||['0.7','0.85','0.95','1','1.15','1.3'].includes(s.speed))&&
+    (!s.reps||['1','2','3'].includes(s.reps))&&(!s.gap||['1','2','3'].includes(s.gap))&&
+    Object.entries(s).every(([k,v])=>!k.startsWith('score-')||/^[0-8]$/.test(v))&&
+    Object.entries(s).every(([k,v])=>!k.startsWith('pace-')||/^[0-2]$/.test(v))&&
     (!s.caseLevel||['0','1','2'].includes(s.caseLevel))&&Object.entries(s).every(([key,v])=>
     /^[a-zA-Z][\w-]{0,64}$/.test(key)&&typeof v==='string'&&v.length<=12000);
 }
@@ -33,7 +36,8 @@ function dailyTaskLink(w,i,items){
   const song=items.find(id=>/^s\d+$/.test(id));
   if(w===0&&i===0)return studyLink('song/0','本周歌曲精读')+'　'+studyLink('listen/0','第 7 课听力');
   if(i===0)return song?studyLink('song/'+(Number(song.slice(1))-1),'本周歌曲精读'):studyLink(w<4?'kana':'listen','日语基础练习');
-  if(i===3)return studyLink('job','职业实战');
+  if(i===3)return studyLink('job','职业实战')+'　'+studyLink('market/'+caseAt(Math.max(1,w-2)),'市场案例');
+  if(w>=3)return studyLink(courseRoute(i===1?'media':'edu',w-2),label(w)+' 周课');
   const section=i===1?'media':'edu',chapter=primers[section].chapters.findIndex(c=>c.topic===focusTopic(w,i));
   return studyLink(section+'/'+Math.max(0,chapter),'配套小课');
 }
@@ -59,6 +63,8 @@ function studio(hash){
     <button class="plain" ${act('voices')}>${icon('Volume2',18)}语音设置</button></div></div>
     <div class="study-tabs">${studioTabs.map(([id,title,ic])=>`<a href="#study/${id}" ${unit===id?'aria-current="page"':''}>${icon(ic,18)}${title}</a>`).join('')}</div>
     <div id="studio-unit"></div></div>`;
+  if(unit==='market')return marketView(n);
+  if((unit==='media'||unit==='edu')&&(!n||n==='year'))return annualView(unit,j);
   drawUnit();
 }
 function drawUnit(){
@@ -214,11 +220,11 @@ function songView(){
     <p id="song-empty">音频只在本机播放。也可以用自己的音乐播放器听原曲。</p>
     <div id="loop-bar" hidden><button ${act('markA')}>A 起点</button><button ${act('markB')}>B 终点</button>
     <button ${act('loop')} aria-pressed="false">${icon('RotateCcw',15)}循环</button>
-    <select id="song-rate" aria-label="原曲播放速度">${[0.65,0.8,1,1.15].map(r=>`<option value="${r}" ${r===1?'selected':''}>${r}×</option>`).join('')}</select></div>
+    <select id="song-rate" aria-label="原曲播放速度">${[0.65,0.8,0.95,1,1.15].map(r=>`<option value="${r}" ${r===1?'selected':''}>${r}×</option>`).join('')}</select></div>
     <p id="track-error" role="status"></p></div>
     ${noteArea('lyric'+idx,'听写 · 先听 15 秒','把听到的一句写下来，没听清的音用 □ 代替。')}
     ${ext(links['s'+(idx+1)][1],'对照日文歌词')}
-    <h3>语法拆解 · ${point}</h3><div class="example-line"><div><strong lang="ja">${jp}</strong><p>${zh}</p></div>${tool('read','s'+(idx+1),'播放自编例句','Volume2',21)}</div>
+    <h3>语法拆解 · ${point}</h3><div class="example-line"><div><strong lang="ja">${jp}</strong><p>${zh}</p></div>${tool('read','s'+(idx+1),'播放自编例句','Volume2',21)}</div>${audioLab.voiceControls()}
     <p>${explain}</p>${noteArea('rewrite'+idx,'换个语境 · '+ask,'写一句日语…',2)}
     <details class="source-tip"><summary>对照例句</summary><div class="between"><p lang="ja">${model}</p>${tool('hearModel','','听对照例句','Volume2')}</div></details>
     <div class="between micro-foot"><button class="outline" ${act('songFinish')}>${icon('Check',17)}完成精读</button><div id="micro-end">${nextLink()}</div></div></article></div>`;
@@ -266,7 +272,7 @@ function listenView(){
   const [name,ask,opts,,,text]=listening[idx];
   return `<div class="study-grid">${contents('陌生听力',listening.map(t=>t[0]),0)}
     <article class="study-text"><span class="course-tag">${text?'原创情境 · 实时合成':'《いろどり》初级 1 · 第 7 课真人对话'}</span><h2>${name}</h2>
-    <div class="listen-strip">${icon('Headphones',30)}${text?`<button class="primary" ${act('listenClip')}>${icon('Play',16)}播放录音</button><button class="plain" ${act('voices')}>语音设置</button>`:`<b>音轨 07-${pad(idx+1)}</b>${ext('https://www.irodori.jpf.go.jp/elementary01/audio/lesson07.html','去官方页听原声')}`}</div>
+    <div class="listen-strip">${icon('Headphones',30)}${text?`<button class="primary" ${act('listenClip')}>${icon('Play',16)}播放录音</button>`:`<b>音轨 07-${pad(idx+1)}</b>${ext('https://www.irodori.jpf.go.jp/elementary01/audio/lesson07.html','去官方页听原声')}`}</div>${text?audioLab.voiceControls():''}
     ${noteArea('heard'+idx,'听写记录','写下听到的关键词、数字和转折…',2)}
     ${qa(ask,opts)}<div class="between micro-foot">${text?`<button class="plain" ${act('script')}>查看听力原文</button>`:studioResource('j1')}<div id="micro-end">${nextLink()}</div></div>
     </article></div>`;
@@ -275,7 +281,7 @@ function readerView(){
   const {book,course,chapters}=primers[unit],c=chapters[idx],s=unit==='edu'?2:1;
   const source=c.ref.startsWith('https:')?c.ref:links[c.ref][1];
   return `<div class="study-grid">${contents(subjects[s]+'基础',chapters.map(c=>c.title),s,`<div class="reader-book"><small>配套教材</small><p>${book}</p>${studioResource(course)}</div>`)}
-    <article class="study-text"><span class="course-tag">第 ${idx+1} 章　${c.concept}</span>
+    <article class="study-text"><div class="between"><span class="course-tag">第 ${idx+1} 章　${c.concept}</span>${studyLink(unit,"返回 52 周课程")}</div>
     <h2>${c.title}</h2><p>${c.text}</p>
     <div class="case-reading"><h3>${c.name}</h3><p>${c.story}</p>${ext(source,/模拟/.test(c.name)?'延伸阅读':'查看原始资料')}</div>
     <p class="boundary"><b>容易误判的地方</b>　${c.limit}</p>${qa(c.ask,c.opts)}
@@ -290,7 +296,7 @@ function projectView(){
   const c=cases[jobId],[name,news,task,checks,hint,stretch]=c.stages[idx],k=projectKey();
   const levelId=+studioGet('caseLevel')||0;
   const solution=projectSolutions[jobId][idx];
-  return `<div class="project-tabs">${cases.map((v,i)=>studyLink('job/'+i,v.title,i===jobId?'primary':'outline')).join('')}</div>
+  return `<div class="project-tabs">${cases.map((v,i)=>studyLink('job/'+i,v.title,i===jobId?'primary':'outline')).join('')}${studyLink("market/"+marketFiles.findIndex(t=>t.job===jobId),"对应市场案例","plain")}<button class="outline" ${act('fieldProject',jobId)}>实地项目</button></div>
   <div class="study-grid"><aside class="contents"><div class="directory row">${art(3)}<div><b>四周模拟项目</b><p id="case-progress"></p></div></div>
   <div class="project-weeks">${c.stages.map(([label],i)=>`<a href="#study/job/${jobId}/${i}" ${i===idx?'aria-current="step"':''}><small>第 ${i+1} 周</small>${label}<span id="week-pass-${i}"></span></a>`).join('')}</div>
   <button class="outline" ${act('exportCase')}>${icon('FileDown',17)}导出项目提案</button></aside>
@@ -320,12 +326,16 @@ function exportCase(){
     const k=projectKey(jobId,i);
     lines.push(`## 第 ${i+1} 周 · ${title}（${doneStudy(k)?'已交付':'草稿'}）`,news,task,studioGet('draft'+k)||'待填写',checks.split('|').map((s,j)=>`- [${studioGet(k+'check'+j)==='1'?'x':' '}] ${s}`).join('\n'));
   });
+  downloadDraft(c.name,lines.join('\n\n'));
+}
+function downloadDraft(title,body){
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([lines.join('\n\n')],{type:'text/markdown;charset=utf-8'}));
-  a.download=c.name+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  a.href=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));
+  a.download=title+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 const studyActions={
-  voices:audioLab.settings,audition:()=>audioLab.read('来週の会議は、木曜日に変わりました。'),stopVoice:audioLab.stop,connectVox:audioLab.connect,
+  ...annualActions,
+  voices:audioLab.settings,recommendVoice:audioLab.recommend,audition:()=>audioLab.read('来週の会議は、木曜日に変わりました。'),stopVoice:audioLab.stop,connectVox:audioLab.connect,
   toggleStudy:arg=>{
     const [key,i]=arg.split('-');
     if(key==='level')studioSet('caseLevel',i);

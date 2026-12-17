@@ -151,7 +151,7 @@ function guideCard(i){
   return `<article class="panel resource">${star('g'+i)}<button ${act('guide',i)}><span class="row eyebrow">${icon('BookOpenText',18)}学习指南 ${pad(i+1)}</span><b>${handbook[i].name}</b><span class="descr">${['用一首歌、一条广告和一道编程题做起点测试。','每周日程、忙周安排与时间分配。','阶段目标、测验和复盘时间表。','歌单、教材、JLPT 分级与练习方法。','对照国内外大学课程，安排理论与研究方法。','汽车传播、机器人营销与教育项目。','根据实践和作品决定下阶段的重点。'][i]}</span></button></article>`;
 }
 function library(search=false){
-  app.innerHTML = pageTitle('资料库',`${handbook.length} 篇学习指南 · ${Object.keys(reading).length} 份资料导读 · ${songs.length} 首日语歌`,jumper('study','日常练习与教材'))+
+  app.innerHTML = pageTitle('资料库',`${handbook.length} 篇学习指南 · ${Object.keys(reading).length} 份资料导读 · ${songs.length} 首日语歌 · 12 个市场案例`,jumper('study','日常练习与教材'))+
     `<label class="searchbox">${icon('Search')}<input id="find" type="search" placeholder="搜索教材、歌手、学习方法或行业" value="${esc(query)}" aria-label="搜索资料"></label>
     <div class="filters">${Object.keys(cats).map(k=>`<button ${act('filter',k)} aria-pressed="${kind===k}">${cats[k]}</button>`).join('')}<select id="reading-level" aria-label="资料难度"><option value="-1">全部难度</option>${levels.map((t,i)=>`<option value="${i}" ${libraryLevel===i?'selected':''}>${t}</option>`).join('')}</select></div><div id="results"></div>`;
   $('#reading-level').onchange=e=>{libraryLevel=Number(e.target.value);listResults();};
@@ -163,7 +163,8 @@ function listResults(){
   const matches = (id,category,text) => (libraryLevel<0||category==='guide'||bookLevel(id)===libraryLevel) && (kind==='all'||kind===category||kind==='saved'&&saved(id)) && text.toLowerCase().includes(query.trim().toLowerCase());
   const guides = handbook.map(({name,html},i)=>matches('g'+i,'guide',name+html.replace(/<[^>]*>/g,''))?guideCard(i):'').join('');
   const items = Object.entries(resources).filter(([id,v])=>matches(id,category(id),v.join(' ')+cats[category(id)]+links[id][0])).map(([id])=>resCard(id)).join('');
-  $('#results').innerHTML = !(guides+items)?blank(kind==='saved'?'还没有匹配的收藏':'没找到匹配的资料'):`${guides?`<div class="grid">${guides}</div>`:''}${guides&&items?'<h2 class="below">教材与拓展</h2>':''}<div class="grid">${items}</div>`;
+  const extra=libraryLevel<0?classResults(kind,query.trim().toLowerCase()):'';
+  $('#results').innerHTML = !(guides+items+extra)?blank(kind==='saved'?'还没有匹配的收藏':'没找到匹配的资料'):`${extra}${guides?`<div class="grid">${guides}</div>`:''}${guides&&items?'<h2 class="below">教材与拓展</h2>':''}<div class="grid">${items}</div>`;
 }
 function blank(msg){return `<div class="panel empty">${icon('BookOpen',30)}<p>${msg}</p></div>`;}
 
@@ -464,6 +465,7 @@ document.addEventListener('click',e=>{
   actions[b.dataset.act](b.dataset.id,b);
 });
 modal.addEventListener('click',e=>{
+  if(e.target.closest('a[href^="#study/"]'))modal.close();
   if(e.target===modal){
     const r=modal.getBoundingClientRect();
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();

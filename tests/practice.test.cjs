@@ -8,10 +8,10 @@ const path = require('node:path');
 function load(){
   const node = {addEventListener(){}};
   const scope = vm.createContext({
-    document:{...node,querySelector:()=>node},window:node,location:{hash:''},
+    clearTimeout,document:{...node,querySelector:()=>node,querySelectorAll:()=>[]},window:node,location:{hash:''},
     localStorage:{getItem(){return null;},setItem(){}},setInterval(){},clearInterval(){}
   });
-  for(const id of ['assets/icons','plan','guide','library','questions','lessons','practice','study-content','speech','study','app']){
+  for(const id of ['assets/icons','plan','guide','library','questions','lessons','practice','study-content','year-content','market-content','year','speech','study','app']){
     const file=path.resolve(__dirname,'..',id+'.js');
     vm.runInContext(fs.readFileSync(file,'utf8'),scope,{filename:file});
   }
@@ -105,4 +105,57 @@ test('old backups load; hints, early repeats and missed reviews do not inflate s
   assert.equal(run('reviewPlan().length'),0);
   add('13',null); add('13',0); add('14',1);
   assert.equal(run('reviewPlan()[0].stage'),-1);
+});
+
+test('104 weekly classes line up with tasks, resources and graded prompts',()=>{
+  const run=load();
+  for(const s of ['media','edu']){
+    assert.ok(run(`(()=>{
+      const s="${s}",subject=s==='media'?1:2,lessons=annualLessons[s];
+      return lessons.length===52 && new Set(lessons.map(v=>v[3])).size===52 &&
+        lessons.every((r,i)=>r.length===9 && r.every(t=>typeof t==='string'&&t.trim()) &&
+          new Set(r.slice(4,7)).size===3 && checkRow(s,i+1).length===5 &&
+          getMaterials(i+3,subject).every(id=>resources[id]) &&
+          dailyTaskLink(i+3,subject,[]).includes(courseRoute(s,i+1)+'"')) &&
+        annualUnits[s].length===12 && annualUnits[s].every(u=>resources[u[3]]);
+    })()`));
+  }
+  assert.ok(run(`studioSet('pace-media','0');courseLevel('media')===0&&courseLevel('edu')===1`));
+  assert.ok(run(`studioSet(courseKey('media',1),'周课');studioSet('essaymedia0','旧稿');credit(courseKey('media',1));
+    !state.done['3-1']&&studioGet('essaymedia0')==='旧稿'&&validState(JSON.parse(JSON.stringify(state)))`));
+});
+
+test('each cumulative test covers the current units, avoids duplicates and excludes future lessons',()=>{
+  const run=load();
+  assert.ok(run(`Array.from({length:100},(_,i)=>i%4).every(q=>{
+    const rows=termDraw(q),start=q*13;
+    return rows.length===8&&new Set(rows).size===8&&rows.every(n=>n>0&&n<=start+12)&&
+      rows.filter(n=>n<=start).length===(q?2:0)&&
+      [0,4,8].every(d=>rows.filter(n=>n>start+d&&n<=start+d+4).length>=2);
+  })`));
+});
+
+test('market sources, schedule and three independent project portfolios',()=>{
+  const run=load();
+  assert.ok(run(`marketFiles.length===12&&marketFiles.every((c,i)=>caseAt(c.start)===i&&
+    c.url.startsWith('https://')&&c.source&&c.fact&&c.analysis&&c.quiz.length===5&&
+    c.checks.length===3&&c.sample&&c.deliverable&&c.brief&&
+    (!i||c.start>marketFiles[i-1].start))`));
+  assert.ok(run(`Array.from({length:52},(_,i)=>caseAt(i+1)).every(i=>i>=0&&i<12)`));
+  assert.ok(run(`marketFiles.forEach((c,i)=>studioSet(caseKey(i),'Draft-'+i+'!'));
+    cases.every((c,j)=>{
+      studioSet(fieldKey(j,1),'现场'+j);
+      studioSet('draft'+projectKey(j,2),'模拟'+j);
+      const text=fieldMarkdown(j);
+      return marketGroup(j).length===4 && text.includes('现场'+j)&&text.includes('模拟'+j)&&
+        marketFiles.every((m,i)=>text.includes('Draft-'+i+'!')===(m.job===j));
+    })&&validState(JSON.parse(JSON.stringify(state)))`));
+});
+
+test('shadowing settings default to 0.95, respect previous choices and reject invalid imports',()=>{
+  const run=load();
+  assert.ok(run(`audioLab.voiceControls().includes('value="0.95" selected')`));
+  assert.ok(run(`studioSet('speed','1');studioSet('reps','3');studioSet('gap','2');
+    audioLab.voiceControls().includes('value="1" selected')&&validState(JSON.parse(JSON.stringify(state)))`));
+  assert.ok(run(`!validStudio({reps:'9'})&&!validStudio({gap:'0'})&&!validStudio({'score-media2':'<bad>'})`));
 });

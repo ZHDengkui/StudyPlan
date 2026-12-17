@@ -33,7 +33,7 @@ const audioLab = (() => {
       if(own!==generation)return;
       blob=URL.createObjectURL(data);
       message(name+' · '+rate+'×');
-      play(blob,()=>systemRead(text,'',rate,own));
+      play(blob,()=>systemRead(text,'',rate,own),true);
     }catch{
       if(own===generation){
         message('本机 VOICEVOX 未连接，改用系统日语音色。');
@@ -50,20 +50,85 @@ const audioLab = (() => {
   }
   function stop(){
     generation++;
+    clearTimeout(repeatTimer);
+    playingStatus('');
     controller?.abort();
     window.speechSynthesis?.cancel();
     active?.pause();
     if(blob)URL.revokeObjectURL(blob);
     active=blob=controller=null;
   }
-  function play(url,fallback){
+  const speeds=[0.7,0.85,0.95,1,1.15,1.3];
+  const speed=()=>Number(studioGet('speed'))||0.95;
+  const repeats=()=>Number(studioGet('reps'))||1;
+  const gap=()=>Number(studioGet('gap'))||2;
+  const choices=(list,value,unit)=>list.map(v=>`<option value="${v}" ${v===value?'selected':''}>${v}${unit}</option>`).join('');
+  let repeatTimer;
+  function playingStatus(label){
+    document.querySelectorAll('[data-voice-status]').forEach(el=>el.textContent=label);
+  }
+  // Replay a single synthesized clip, and invalidate pending gaps on a new playback.
+  function sequence(own,playOnce){
+    const total=repeats();
+    let n=0;
+    const next=()=>{
+      if(own!==generation)return;
+      n++;
+      playingStatus(`${speed()}× · 第 ${n}/${total} 遍`);
+      playOnce(()=>{
+        if(own!==generation)return;
+        if(n===total){playingStatus('');return;}
+        playingStatus(`跟读 ${gap()} 秒`);
+        repeatTimer=setTimeout(next,gap()*1000);
+      });
+    };
+    next();
+  }
+  function play(url,fallback,repeat=false){
     const own=generation;
     active=new Audio(url);
-    active.play().catch(()=>{
-      if(own!==generation)return;
-      if(fallback)fallback();
-      else message('未能播放，请重新试听或更换音色。');
-    });
+    const clip=active;
+    function once(end){
+      clip.onended=end;
+      clip.play().catch(()=>{
+        if(own!==generation)return;
+        playingStatus('');
+        if(fallback)fallback();
+        else message('未能播放，请重新试听或更换音色。');
+      });
+    }
+    if(repeat)sequence(own,once);
+    else once(null);
+  }
+  function voiceControls(){
+    return `<div class="voice-inline">
+      <label>语速<select data-voice="speed">${choices(speeds,speed(),'×')}</select></label>
+      <label>朗读<select data-voice="reps">${choices([1,2,3],repeats(),' 遍')}</select></label>
+      ${tool('stopVoice','','停止朗读','Pause',17)}
+      <button class="plain" ${act('voices')}>音色与间隔</button>
+      <output data-voice-status></output></div>`;
+  }
+  function updateFields(){
+    const current={speed:speed(),reps:repeats(),gap:gap()};
+    document.querySelectorAll('[data-voice]').forEach(el=>el.value=String(current[el.dataset.voice]));
+    if($('#jp-gap'))$('#jp-gap').disabled=repeats()===1;
+  }
+  document.addEventListener('change',e=>{
+    const field=e.target.dataset?.voice;
+    if(!['speed','reps','gap'].includes(field))return;
+    stop();
+    studioSet(field,e.target.value);
+    updateFields();
+    if(modal.open)message(`已保存 · ${speed()}× · ${repeats()} 遍${repeats()>1?' · 间隔 '+gap()+' 秒':''}`);
+  });
+  function recommend(){
+    stop();
+    studioSet('voice','');
+    studioSet('speaker','');
+    studioSet('speed','0.95');
+    options();
+    updateFields();
+    return read('来週の会議は、木曜日に変わりました。');
   }
   async function request(path,init){
     const res=await fetch(base+path,{signal:controller.signal,...init});
@@ -82,7 +147,7 @@ const audioLab = (() => {
   async function read(text){
     stop();
     $('#song-player')?.pause();
-    const own=generation, voice=studioGet('voice'), rate=Number(studioGet('speed'))||1;
+    const own=generation, voice=studioGet('voice'), rate=speed();
     text=text.replace(/。?\s*→\s*/g,'。');
     if(macFile()&&(!voice||nativeStyles.some(([key])=>key===voice)))return nativeVoice(text,voice,rate,own);
     if(/^vox:\d+$/.test(voice)&&localPage()){
@@ -92,7 +157,7 @@ const audioLab = (() => {
         if(own!==generation)return;
         query.speedScale=rate;
         const data=await (await request('/synthesis'+param,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(query)})).blob();
-        if(own===generation){blob=URL.createObjectURL(data);play(blob);}
+        if(own===generation){blob=URL.createObjectURL(data);play(blob,null,true);}
       });
     }
     return systemRead(text,voice,rate,own);
@@ -110,18 +175,27 @@ const audioLab = (() => {
     if(own!==generation)return;
     const list=speakerList();
     if(!list.length)return message('未找到日语音色，请在系统设置里添加日语声音并刷新。');
-    const line=new SpeechSynthesisUtterance(text);
-    line.voice=list.find(v=>'sys:'+v.voiceURI===voice)||list[0];
-    line.lang='ja-JP';line.rate=rate;
-    line.onerror=e=>{if(own===generation&&!['interrupted','canceled'].includes(e.error))message('朗读失败，请在语音设置中试听其他音色。');};
-    synth.speak(line);
+    const selected=list.find(v=>'sys:'+v.voiceURI===voice)||preferred(list);
+    sequence(own,end=>{
+      const line=new SpeechSynthesisUtterance(text);
+      line.voice=selected;
+      line.lang='ja-JP';line.rate=rate;
+      line.onend=end;
+      line.onerror=e=>{
+        if(own!==generation||['interrupted','canceled'].includes(e.error))return;
+        playingStatus('');
+        message('朗读失败，请在语音设置中试听其他音色。');
+      };
+      synth.speak(line);
+    });
   }
+  const preferred=list=>list.find(v=>v.localService&&/Kyoko|Kyōko|きょうこ|京子|O-Ren|Nanami/i.test(v.name))||list[0];
   function options(){
     const select=$('#jp-voice');
     if(!select)return;
     const list=speakerList();
-    const system=list.length?'系统 · '+list[0].name:'暂无系统日语音色';
-    const values=[['',macFile()?'自动 · VOICEVOX:四国めたん':system],
+    const system=list.length?'系统 · '+preferred(list).name:'暂无系统日语音色';
+    const values=[['',macFile()?'推荐女声 · VOICEVOX:四国めたん':system],
       ...(macFile()?[...nativeStyles,['system',system]]:[]),
       ...list.map(v=>['sys:'+v.voiceURI,v.name+(v.localService?' · 本机':' · 联网')]),...styles];
     const saved=studioGet('voice');
@@ -129,12 +203,16 @@ const audioLab = (() => {
     select.innerHTML=values.map(([key,label])=>`<option value="${esc(key)}" ${key===saved?'selected':''}>${esc(label)}</option>`).join('');
   }
   function settings(){
-    show('日语朗读',`<div class="voice-tools">
+    show('日语朗读',`<div class="row voice-actions">
+      <button class="outline" ${act('recommendVoice')}>${icon('Volume2',17)}${macFile()?'推荐女声 · 四国めたん':'推荐音色'} 0.95× 试听并应用</button></div>
+      <div class="voice-tools">
       <label>整句音色<select id="jp-voice"></select></label>
-      <label>语速<select id="jp-speed">${[0.7,0.85,0.95,1,1.15,1.3].map(v=>`<option ${v===(Number(studioGet('speed'))||1)?'selected':''} value="${v}">${v}×</option>`).join('')}</select></label>
+      <label>语速<select id="jp-speed" data-voice="speed">${choices(speeds,speed(),'×')}</select></label>
+      <label>跟读次数<select id="jp-reps" data-voice="reps">${choices([1,2,3],repeats(),' 遍')}</select></label>
+      <label>间隔<select id="jp-gap" data-voice="gap">${choices([1,2,3],gap(),' 秒')}</select></label>
       </div><div class="row voice-demo"><span lang="ja">来週の会議は、木曜日に変わりました。</span>
       <button class="primary" ${act('audition')}>${icon('Volume2')}试听</button>${tool('stopVoice','','停止朗读','Pause')}</div>
-      <p id="voice-msg" role="status">${macFile()?'第一次合成需要几秒。单个假名仍用真人录音。':'整句使用设备提供的日语音色，单个假名使用真人录音。'}</p>
+      <output data-voice-status></output><p id="voice-msg" role="status">${macFile()?'第一次合成需要几秒。单个假名仍用真人录音。':'整句使用设备提供的日语音色，单个假名使用真人录音。'}</p>
       ${/^Mac/.test(window.navigator?.platform||"")?`<div class="actions"><a href="https://support.apple.com/zh-cn/guide/mac-help/mchlp2290/27/mac/27" target="_blank" rel="noopener" class="plain">Mac 添加日语声音 ${icon('ArrowUpRight',16)}</a></div>`:''}
       ${macFile()?'<p class="voice-note">按需服务仅在配置过的 Mac 上可用。不可用时自动尝试系统朗读。</p>':localPage()?`<details class="source-tip"><summary>用本机 VOICEVOX 实时合成</summary>
       <p>启动 <a href="https://voicevox.hiroshiba.jp/" target="_blank" rel="noopener">VOICEVOX</a> 后连接本机 50021 端口。仅发送所选例句，不发送个人笔记。</p>
@@ -145,10 +223,10 @@ const audioLab = (() => {
       stop();studioSet('voice',e.target.value);studioSet('speaker',e.target.selectedOptions[0].textContent);
       message('已切换音色。');
     };
-    $('#jp-speed').onchange=e=>{stop();studioSet('speed',e.target.value);};
+    updateFields();
   }
   window.speechSynthesis?.addEventListener('voiceschanged',options);
-  return {read,stop,settings,kana(key,letter){
+  return {read,stop,settings,recommend,voiceControls,kana(key,letter){
     stop();
     play('assets/kana/'+key+'.wav',()=>read(letter));
   },connect(){

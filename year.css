@@ -1,0 +1,53 @@
+.class-results{margin-bottom:20px;gap:10px 18px}
+.class-match{display:grid;align-content:start;gap:5px;padding:8px 0 12px;border-bottom:1px solid var(--line);font-weight:550}
+.class-match small{color:var(--green);font-size:13px}
+.year-nav,.year-sources,.voice-inline,.project-chain{display:grid;gap:10px}
+.year-nav select{width:100%;max-width:100%;font-weight:550}
+#year-week{display:none}
+.year-grid .directory-links a{padding:8px 10px;font-size:14px}
+.year-grid .directory-links a[aria-current]{color:var(--green);background:#def1e9;font-weight:650}
+.year-grid .between,.year-actions,.voice-inline{flex-wrap:wrap;gap:12px}
+.year-grid .time{margin:2px 0 16px}
+.year-actions{margin:14px 0}
+.year-actions .course-tag{font-weight:700;border-bottom:2px solid;padding-block:3px}
+.year-sources{display:flex;flex-wrap:wrap;gap:10px 20px}
+.year-sources button{text-align:left;white-space:normal}
+.year-grid .micro-qa h3:before{content:"自测";font-size:14px;color:var(--green);margin-right:12px}
+.year-grid .micro-qa button{line-height:1.6}
+.year-grid .feedback{line-height:1.7}
+.year-grid .study-text h2{line-height:1.4}
+.year-grid .micro-foot{margin-top:20px}
+.project-chain{background:#fff3df;padding:16px 20px;border-left:3px solid #ce8841}
+.project-chain .year-actions{margin:0}
+.prior-draft{white-space:pre-wrap}
+#year-test fieldset{border:none;border-bottom:1px solid var(--line);margin:22px 0;padding:6px 0 14px;min-width:0}
+#year-test legend{font-weight:650;line-height:1.6}
+#year-test fieldset p,#field-work>p{line-height:1.75;color:#476261;margin:8px 0 14px}
+#field-work .studio-write{margin:0 0 24px}
+#field-work .between{gap:12px}
+#year-test label{display:flex;gap:10px;align-items:center;padding:7px 3px;cursor:pointer}
+#year-test label:has(:checked){color:var(--green);background:#e2f3ea}
+.voice-inline{display:flex;align-items:center;font-size:14px;color:var(--green);margin:12px 0}
+.voice-inline select{margin-left:6px;font-size:14px;padding:6px}
+.voice-inline output:empty{display:none}
+.voice-tools label{min-width:0}
+.voice-tools select{min-width:0}
+.voice-actions{flex-wrap:wrap;gap:10px;margin-bottom:16px}
+@media(max-width:1150px){
+  .studio .study-tabs{gap:10px;justify-content:space-between}
+  .studio .study-tabs a{font-size:14px;gap:4px}
+}
+@media(max-width:850px){
+  .studio .study-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  #year-week{display:block}
+  .year-nav{grid-template-columns:1fr 1fr}
+  .year-actions{gap:9px 14px}
+}
+@media(max-width:560px){
+  .studio .study-tabs a{font-size:13px;padding-inline:0}
+  .studio .study-tabs a svg{display:none}
+  .year-nav{grid-template-columns:minmax(0,1fr)}
+  .year-grid .study-text{margin-top:14px}
+  .year-grid .study-text h2{font-size:22px}
+  .voice-inline{gap:8px}
+}
