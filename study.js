@@ -10,7 +10,7 @@ function studioSet(key,value){
 }
 function validStudio(s){
   return s===undefined||s&&typeof s==='object'&&!Array.isArray(s)&&
-    (!s.speed||['0.7','0.85','1','1.15','1.3'].includes(s.speed))&&
+    (!s.speed||['0.7','0.85','0.95','1','1.15','1.3'].includes(s.speed))&&
     (!s.caseLevel||['0','1','2'].includes(s.caseLevel))&&Object.entries(s).every(([key,v])=>
     /^[a-zA-Z][\w-]{0,64}$/.test(key)&&typeof v==='string'&&v.length<=12000);
 }
@@ -31,6 +31,7 @@ const toggleStudy=(key,title,selected)=>`<button aria-pressed="${selected}" ${ac
 const choiceRow=(key,values,at)=>`<div class="study-switch">${values.map((v,i)=>toggleStudy(key+'-'+i,v,i===at)).join('')}</div>`;
 function dailyTaskLink(w,i,items){
   const song=items.find(id=>/^s\d+$/.test(id));
+  if(w===0&&i===0)return studyLink('song/0','本周歌曲精读')+'　'+studyLink('listen/0','第 7 课听力');
   if(i===0)return song?studyLink('song/'+(Number(song.slice(1))-1),'本周歌曲精读'):studyLink(w<4?'kana':'listen','日语基础练习');
   if(i===3)return studyLink('job','职业实战');
   const section=i===1?'media':'edu',chapter=primers[section].chapters.findIndex(c=>c.topic===focusTopic(w,i));
@@ -68,27 +69,56 @@ function drawUnit(){
   if(unit==='job')refreshProject();
   $('#studio-unit').oninput=e=>{
     const key=e.target.dataset.note;
-    if(key){studioSet(key,e.target.value);if(unit==='job')refreshProject();}
+    if(!key)return;
+    studioSet(key,e.target.value);
+    if(unit==='job'){
+      const k=projectKey();
+      if(doneStudy(k)){
+        studioSet('pass-'+k,'');
+        app.querySelectorAll('.case-checks input').forEach((input,i)=>{
+          input.checked=false;studioSet(k+'check'+i,'0');
+        });
+        toast('工作稿已修改，请重新自查后交付。');
+      }
+      refreshProject();
+    }
   };
 }
 function contents(title,items,track,sub=''){
   const cnt=items.filter((_,i)=>doneStudy(unit+i)).length;
-  return `<aside class="contents"><div class="row directory">${art(track)}<div><b>${title}</b><p>${cnt} / ${items.length} 完成</p></div></div>${sub}
+  const retry=retryLink(items.length);
+  return `<aside class="contents"><div class="row directory">${art(track)}<div><b>${title}</b><p>${cnt} / ${items.length} 完成</p></div></div>${sub}<div id="retry-link">${retry}</div>
     <label class="compact-select">当前内容<select>${items.map((s,i)=>`<option value="study/${unit}/${i}" ${idx===i?'selected':''}>${doneStudy(unit+i)?'✓ ':''}${pad(i+1)}　${s}</option>`).join('')}</select></label>
     <div class="directory-links">${items.map((s,i)=>`<a href="#study/${unit}/${i}" ${idx===i?'aria-current="step"':''}><small>${pad(i+1)}</small>${s}${doneStudy(unit+i)?icon('CircleCheckBig',16):''}</a>`).join('')}</div>
   </aside>`;
 }
+function retryLink(count){
+  const retry=Array.from({length:count},(_,i)=>i).find(i=>i!==idx&&studioGet('retry-'+unit+i)==='1');
+  return retry===undefined?'':studyLink(unit+'/'+retry,icon('RotateCcw',16)+' 待重练 · '+pad(retry+1),'plain review-chapter');
+}
+let sawScript=false;
 function qa(ask,opts){
+  sawScript=false;
   return `<section class="micro-qa"><h3>${ask}</h3>${opts.map((v,i)=>`<button ${act('microPick',i)}><b>${'ABC'[i]}</b>${v}</button>`).join('')}<div class="feedback" role="status"></div></section>`;
 }
 function microPick(i){
   const isAudio=unit==='listen', record=isAudio?listening[idx]:primers[unit].chapters[idx];
   const correct=isAudio?record[3]:record.ok;
-  const buttons=$('#studio-unit').querySelectorAll('.micro-qa button');
-  buttons.forEach((b,j)=>{b.classList.toggle('correct',correct===j);b.classList.toggle('miss',j===+i&&j!==correct);});
+  const buttons=$('#studio-unit').querySelectorAll('.micro-qa button[data-act="microPick"]');
+  const letter=Array.from(buttons).find(b=>Number(b.dataset.id)===correct).querySelector('b').textContent;
+  buttons.forEach(b=>{b.disabled=true;b.classList.toggle('correct',correct===+b.dataset.id);b.classList.toggle('miss',b.dataset.id===i&&+i!==correct);});
   const good=+i===correct;
-  $('.feedback').innerHTML=`<b>${good?'答对了':'答案是 '+ 'ABC'[correct]}</b>　${isAudio?record[4]:record.why}${isAudio?record[5]?`<p lang="ja">${record[5]}</p>`:ext('https://www.irodori.jpf.go.jp/assets/data/elementary01/pdf/Y_L07_au.pdf#page=9','核对原文 · 第 9 页'):''}`;
-  if(good)finishMicro();
+  const needsReview=!good||sawScript;
+  $('.feedback').innerHTML=`<b>${good?'答对了':'答案是 '+letter}</b>　${isAudio?record[4]:record.why}${isAudio?record[5]?`<p lang="ja">${record[5]}</p>`:ext('https://www.irodori.jpf.go.jp/assets/data/elementary01/pdf/Y_L07_au.pdf#page=9','核对原文 · 第 9 页'):''}`;
+  if(needsReview){
+    studioSet('retry-'+unit+idx,'1');
+    if(sawScript&&good)$('.feedback b').textContent='看过原文后答对';
+    $('.feedback').insertAdjacentHTML('beforeend',`<button class="plain retry-micro" ${act('retryMicro')}>${icon('RotateCcw',16)}独立再试</button>`);
+  }else{
+    studioSet('retry-'+unit+idx,'');
+    finishMicro();
+    $('#retry-link').innerHTML=retryLink(app.querySelectorAll('.directory-links a').length);
+  }
 }
 function finishMicro(){
   credit(unit+idx);
@@ -143,6 +173,10 @@ function kanaChoices(target){
   return shuffle(list);
 }
 function kanaRound(mode){
+  if(mode==='retry'){
+    round={mode:round.mode,at:0,items:shuffle(round.missed),missed:[],retry:true};
+    return drawKanaQuestion();
+  }
   round={mode,at:0,items:shuffle(selectedKana()).slice(0,5),missed:[]};
   drawKanaQuestion();
 }
@@ -150,9 +184,10 @@ function drawKanaQuestion(){
   const {items,at,mode,missed}=round,k=items[at],ear=mode==='ear';
   if(!k){
     const result=`${items.length-missed.length}/${items.length}`;
-    studioSet(kanaKey()+mode,result);credit(kanaKey()+mode);
+    if(!round.retry)studioSet(kanaKey()+mode,result);
+    if(missed.length===0)credit(kanaKey()+mode);
     $('#kana-score').textContent=kanaScore();
-    return show('练习结果 · '+result,`<p class="lead">${missed.length?'再听一遍容易混淆的音':'这一组全部答对了。'}</p><div class="actions">${missed.map(c=>`<button class="outline" ${act('playSingle',c.key)}>${kChar(c)} · ${c.roman}${icon('Volume2',16)}</button>`).join('')}</div><div class="actions"><button class="outline" ${act('close')}>回到音图</button><button class="primary" ${act('kanaRound',mode)}>再练一组</button></div>`);
+    return show('练习结果 · '+result,`<p class="lead">${missed.length?'再听一遍容易混淆的音':'这一组全部答对了。'}</p><div class="actions">${missed.map(c=>`<button class="outline" ${act('playSingle',c.key)}>${kChar(c)} · ${c.roman}${icon('Volume2',16)}</button>`).join('')}</div><div class="actions"><button class="outline" ${act('close')}>回到音图</button>${missed.length?`<button class="outline" ${act('kanaRound','retry')}>只练错音 · ${missed.length}</button>`:''}<button class="primary" ${act('kanaRound',mode)}>再练一组</button></div>`);
   }
   round.options=kanaChoices(k);round.picked=false;
   show((ear?'听音选假名':'看假名选读音')+` · ${at+1} / ${items.length}`,`<div class="kana-prompt">${ear?tool('playSingle',k.key,'播放真人读音','Volume2',34):`<span lang="ja">${kChar(k)}</span>`}</div><div class="kana-answers">${round.options.map((c,i)=>`<button lang="ja" ${act('kanaGuess',i)}>${ear?kChar(c):c.roman}</button>`).join('')}</div><div class="actions" id="kana-next" role="status"></div>`);
@@ -185,7 +220,7 @@ function songView(){
     ${ext(links['s'+(idx+1)][1],'对照日文歌词')}
     <h3>语法拆解 · ${point}</h3><div class="example-line"><div><strong lang="ja">${jp}</strong><p>${zh}</p></div>${tool('read','s'+(idx+1),'播放自编例句','Volume2',21)}</div>
     <p>${explain}</p>${noteArea('rewrite'+idx,'换个语境 · '+ask,'写一句日语…',2)}
-    <details class="source-tip"><summary>对照例句</summary><p lang="ja">${model}</p></details>
+    <details class="source-tip"><summary>对照例句</summary><div class="between"><p lang="ja">${model}</p>${tool('hearModel','','听对照例句','Volume2')}</div></details>
     <div class="between micro-foot"><button class="outline" ${act('songFinish')}>${icon('Check',17)}完成精读</button><div id="micro-end">${nextLink()}</div></div></article></div>`;
 }
 function bindPlayer(){
@@ -231,7 +266,7 @@ function listenView(){
   const [name,ask,opts,,,text]=listening[idx];
   return `<div class="study-grid">${contents('陌生听力',listening.map(t=>t[0]),0)}
     <article class="study-text"><span class="course-tag">${text?'原创情境 · 实时合成':'《いろどり》初级 1 · 第 7 课真人对话'}</span><h2>${name}</h2>
-    <div class="listen-strip">${icon('Headphones',30)}${text?`<button class="primary" ${act('listenClip')}>${icon('Play',16)}播放对话</button><button class="plain" ${act('voices')}>语音设置</button>`:`<b>音轨 07-${pad(idx+1)}</b>${ext('https://www.irodori.jpf.go.jp/elementary01/audio/lesson07.html','去官方页听原声')}`}</div>
+    <div class="listen-strip">${icon('Headphones',30)}${text?`<button class="primary" ${act('listenClip')}>${icon('Play',16)}播放录音</button><button class="plain" ${act('voices')}>语音设置</button>`:`<b>音轨 07-${pad(idx+1)}</b>${ext('https://www.irodori.jpf.go.jp/elementary01/audio/lesson07.html','去官方页听原声')}`}</div>
     ${noteArea('heard'+idx,'听写记录','写下听到的关键词、数字和转折…',2)}
     ${qa(ask,opts)}<div class="between micro-foot">${text?`<button class="plain" ${act('script')}>查看听力原文</button>`:studioResource('j1')}<div id="micro-end">${nextLink()}</div></div>
     </article></div>`;
@@ -254,6 +289,7 @@ const projectKey=(id=jobId,stage=idx)=>`job${id}-${stage}`;
 function projectView(){
   const c=cases[jobId],[name,news,task,checks,hint,stretch]=c.stages[idx],k=projectKey();
   const levelId=+studioGet('caseLevel')||0;
+  const solution=projectSolutions[jobId][idx];
   return `<div class="project-tabs">${cases.map((v,i)=>studyLink('job/'+i,v.title,i===jobId?'primary':'outline')).join('')}</div>
   <div class="study-grid"><aside class="contents"><div class="directory row">${art(3)}<div><b>四周模拟项目</b><p id="case-progress"></p></div></div>
   <div class="project-weeks">${c.stages.map(([label],i)=>`<a href="#study/job/${jobId}/${i}" ${i===idx?'aria-current="step"':''}><small>第 ${i+1} 周</small>${label}<span id="week-pass-${i}"></span></a>`).join('')}</div>
@@ -263,7 +299,7 @@ function projectView(){
     <p><b>本周交付</b>　${task}</p>${levelId===1?'':`<p class="boundary"><b>${levelId?'加一道限制':'提示'}</b>　${levelId?stretch:hint}</p>`}
     ${noteArea('draft'+k,'工作稿','写下你的判断、理由和下一步行动…',6)}
     <div class="case-checks"><h4>交付前自查</h4>${checks.split('|').map((text,i)=>`<label><input type="checkbox" ${act('caseCheck',i)} ${studioGet(k+'check'+i)==='1'?'checked':''}>${text}</label>`).join('')}</div>
-    <div class="between micro-foot"><button class="primary" id="case-done" ${act('caseDone')}></button>${idx<3?studyLink('job/'+jobId+'/'+(idx+1),'预览下一周'+icon('ArrowRight',16)):''}</div></article></div>`;
+    <div class="between micro-foot"><button class="primary" id="case-done" ${act('caseDone')}></button>${idx<3?studyLink('job/'+jobId+'/'+(idx+1),'预览下一周'+icon('ArrowRight',16)):''}</div><details id="case-reference" class="source-tip"><summary>交付复盘 · 参考分析</summary><p>${solution}</p></details></article></div>`;
 }
 function refreshProject(){
   const k=projectKey(),c=cases[jobId],ready=studioGet('draft'+k).trim()&&[0,1,2].every(i=>studioGet(k+'check'+i)==='1');
@@ -272,6 +308,9 @@ function refreshProject(){
   $('#case-progress').textContent=`已交付 ${count} / 4 周`;
   $('#day-count').textContent=dailyCount();
   c.stages.forEach((_,i)=>$('#week-pass-'+i).innerHTML=doneStudy(projectKey(jobId,i))?icon('CircleCheckBig',16):'');
+  const recap=$('#case-reference');
+  recap.hidden=!doneStudy(k);
+  if(recap.hidden)recap.open=false;
   $('#case-done').disabled=!ready||doneStudy(k);
   $('#case-done').textContent=doneStudy(k)?'本周已交付':!ready?'待写稿并完成自查':'确认交付';
 }
@@ -310,7 +349,18 @@ const studyActions={
     if(player.loop){player.currentTime=loopStart;player.play().catch(()=>toast('请检查音频文件'));}
   },
   microPick,songFinish:()=>{finishMicro();toast('已记录本首精读');},
-  listenClip:()=>audioLab.read(listening[idx][5]),script:()=>show('听力原文',`<p class="lead" lang="ja">${listening[idx][5]}</p>`),
+  retryMicro:()=>{
+    const box=$('.micro-qa');
+    box.querySelectorAll('button[data-act="microPick"]').forEach(b=>{b.disabled=false;b.classList.remove('correct','miss');});
+    $('.feedback').textContent='';
+    const options=shuffle(Array.from(box.querySelectorAll('[data-act="microPick"]')));
+    options.forEach((b,i)=>{b.querySelector('b').textContent='ABC'[i];box.insertBefore(b,$('.feedback'));});
+    sawScript=false;
+    box.scrollIntoView({block:'center'});
+  },
+  hearModel:()=>audioLab.read(songStudy[idx][3]),
+  listenClip:()=>audioLab.read(listening[idx][5]),
+  script:()=>{sawScript=true;show('听力原文',`<p class="lead" lang="ja">${listening[idx][5]}</p>`);},
   caseCheck:(i,b)=>{studioSet(projectKey()+'check'+i,b.checked?'1':'0');refreshProject();},
-  caseDone:()=>{credit(projectKey());refreshProject();toast('已记录本周交付');},exportCase
+  caseDone:()=>{credit(projectKey());refreshProject();$('#case-reference').open=true;toast('已记录本周交付');},exportCase
 };

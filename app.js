@@ -216,6 +216,13 @@ function openResource(id){
     ${jp?`<h4>日常例句</h4><div class="row sample"><b lang="ja">${jp}</b>${tool('read',id,'听日语朗读','Volume2')}</div><p>${zh}</p>`:''}
     <div class="actions">${back}${jp?`<button class="outline" ${act('goSong',id)}>歌词精读</button>`:''}<a class="primary" href="${esc(links[id][1])}" target="_blank" rel="noopener noreferrer">${jp?'对照日文歌词':'打开原站'}${icon('ArrowUpRight',17)}</a></div>`);
 }
+function questionSentence(id){
+  if(qsubject(id)!==0)return '';
+  return bank[id][0].match(/「([^」]+)」/)?.[1]||'';
+}
+function hearAfter(id){
+  return questionSentence(id)?`<button class="plain question-audio" ${act('readQuestion',id)}>${icon('Volume2',17)}听原句</button>`:'';
+}
 function speak(id){
   audioLab.read(id==='hello'?'今日も、一歩ずつ。':id.startsWith('example')?lessons[Number(id.slice(7))].example:resources[id][4]);
 }
@@ -301,7 +308,7 @@ function question(){
       <h3>${q[0]}</h3>
       ${practiceHint(h,i)}
       ${isFill(id)?recall(h,i):h.options[i].map((opt,n)=>`<button class="choice ${ans===opt?'picked':''} ${checked&&opt===0?'correct':checked&&ans===opt?'incorrect':''}" ${act('answer',opt)} ${checked?'disabled':''}><b>${'ABC'[n]}</b>${q[1+opt]}${checked&&opt===0?icon('Check'):''}</button>`).join('')}
-      ${checked?`<div class="callout"><b>${ans===0?h.hints?.[i]?'提示后答对':'回答正确':'再想一想'}</b>　${q[4]}</div>`:''}
+      ${checked?`${hearAfter(id)}<div class="callout"><b>${ans===0?h.hints?.[i]?'提示后答对':'回答正确':'再想一想'}</b>　${q[4]}</div>`:''}
       <div class="between examnav"><button class="outline" ${act('number',i-1)} ${!i?'disabled':''}>上一题</button><div class="row">
        <button class="${i===h.ids.length-1?'primary':'plain'}" ${act('submit')}>交卷</button>
        ${i<h.ids.length-1?`<button class="primary" ${act('number',i+1)}>下一题 ${icon('ArrowRight',16)}</button>`:''}</div></div></div></section>`;
@@ -336,7 +343,7 @@ function submit(timeout=false){
     modal.close();reviewIndex=0;review(0);window.scrollTo(0,0);
   }else{
     if(reviewIndex!==null)reviewIndex++;
-    if(!modal.open)render();
+    if(!modal.open&&view!=='study')render();
   }
   if(timeout)toast('考试时间到，已自动交卷');
 }
@@ -345,7 +352,7 @@ function solution(h,i){
   const given=isFill(id)?esc(h.entries?.[i]||'未作答'):q[ans+1];
   return `<article class="panel solution">${chip(qsubject(id))}<h3>${q[0]}</h3>
     ${ans===0?`<b class="good">${icon('Check',17)} ${h.hints?.[i]?'提示后答对':'回答正确'}</b>`:`<p class="bad">你的答案：${ans===null?'未作答':given}</p>`}
-    <p class="good">正确答案：${q[1]}</p><p>${q[4]}</p></article>`;
+    <p class="good">正确答案：${q[1]}</p><p>${q[4]}</p>${hearAfter(id)}</article>`;
 }
 function review(index){
   const h=state.history[index];
@@ -428,6 +435,7 @@ const actions={
     if(view==='library') listResults();
     if(view==='home')home();
   },
+  readQuestion:id=>audioLab.read(questionSentence(Number(id))),
   read:speak, task:openTask, guide:i=>openResource('g'+i),res:openResource,
   range:i=>{yearView=!!Number(i);home();},
   week:n=>{week=Math.min(weeks.length-1,Math.max(0,week+Number(n)));home();},
@@ -441,7 +449,7 @@ const actions={
     else{location.hash='quiz';}
   },
   exitReview:()=>{reviewIndex=null;if(location.hash!=='#quiz/history')location.hash='quiz';quizMenu();window.scrollTo(0,0);},
-  number:i=>{state.active.at=Number(i);storeData();question();},
+  number:i=>{audioLab.stop();state.active.at=Number(i);storeData();question();},
   answer:v=>{
     const h=state.active;
     if(!h||!h.deadline&&h.answers[h.at]!==null)return;

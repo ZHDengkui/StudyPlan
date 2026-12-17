@@ -64,6 +64,18 @@ test('stable exam IDs, 45 pairs, week links and reference materials',()=>{
   assert.equal(run("recallAnswer(pair(2,2)[1],'14:20')"),1);
 });
 
+test('study settings survive backup, and solutions and sentence playback use valid items',()=>{
+  const run=load();
+  for(const speed of ['0.7','0.85','0.95','1','1.15','1.3']){
+    assert.ok(run(`studioSet('speed','${speed}');studioSet('voice','vox:13');validState(JSON.parse(JSON.stringify(state)))`));
+  }
+  assert.ok(run('cases.every((c,i)=>c.stages.every((_,j)=>projectSolutions[i][j].length>30))'));
+  assert.ok(run("!cases[0].stages[3][3].includes('98')&&!cases[1].stages[2][3].includes('2%')"));
+  assert.equal(run("questionSentence(0)"),"先生がくれた本です");
+  assert.equal(run("questionSentence(30)"),"");
+  assert.ok(run("dailyTaskLink(0,0,getMaterials(0,0)).includes('study/listen/0')"));
+});
+
 test('daily quiz respects each subject level, excludes timed items and repeats no IDs',()=>{
   const run=load();
   run('state.levels=[0,2,1]');
